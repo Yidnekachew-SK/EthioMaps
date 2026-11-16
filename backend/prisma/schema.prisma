@@ -24,3 +24,13 @@ model GeoTiffFiles {
   fileSizeInMb Decimal
   createdAt DateTime @default(now())
 }
+
+model GeoJsonFiles {
+  id Int @id @default(autoincrement())
+  name String
+  originalName String
+  type String @default("GeoJson")
+  tableName String @unique
+  fileSizeInKb Decimal
+  createdAt DateTime @default(now())
+}

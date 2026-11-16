@@ -11,19 +11,18 @@ async function storeTiffFileInfo(file, fileName, filePath) {
     });
 }
 
-/*
 async function storeGeoJSONFileInfo(file, fileName, tableName) {
     await prisma.geoJsonFiles.create({
         data: {
             name: fileName,
             originalName: file.originalname,
             tableName: tableName,
-            fileSizeInMb: (file.size / (1024 * 1024)).toFixed(2)
+            fileSizeInKb: (file.size / 1024).toFixed(2)
         }
     });
 }
-*/
 
 module.exports = {
     storeTiffFileInfo,
+    storeGeoJSONFileInfo
 }
