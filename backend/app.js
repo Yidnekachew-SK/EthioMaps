@@ -2,9 +2,10 @@ const express = require("express");
 const passport_jwt = require('./middleware/passport-jwt');
 const passport_local = require('./middleware/passport');
 const cors = require('cors');
+const methodOverride = require('method-override');
 
 const authRouter = require('./routes/authRoutes');
-const uploadRouter = require("./routes/uploadRoutes");
+const fileRouter = require("./routes/fileRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,9 +21,10 @@ app.use(passport_local.initialize());
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+app.use(methodOverride('_method'));
 
 app.use("/", authRouter);
-app.use("/files", uploadRouter);
+app.use("/files", fileRouter);
 
 app.listen(PORT, (error) => {
     if (error) {

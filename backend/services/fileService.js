@@ -22,7 +22,32 @@ async function storeGeoJSONFileInfo(file, fileName, tableName) {
     });
 }
 
+async function getAllTiffFilesInfo() {
+    return await prisma.geoTiffFiles.findMany();
+}
+
+async function getAllJsonFilesInfo() {
+    return await prisma.geoJsonFiles.findMany();
+}
+
+async function deleteTiffFileInfo(id) {
+    await prisma.geoTiffFiles.delete({
+        where: { id }
+    })
+}
+
+async function deleteJsonFileInfo(id) {
+    await prisma.geoJsonFiles.delete({
+        where: { id }
+    })
+    // deleting the associated table is also needed
+}
+
 module.exports = {
     storeTiffFileInfo,
-    storeGeoJSONFileInfo
+    storeGeoJSONFileInfo,
+    getAllTiffFilesInfo,
+    getAllJsonFilesInfo,
+    deleteTiffFileInfo,
+    deleteJsonFileInfo
 }

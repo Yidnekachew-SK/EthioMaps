@@ -3,8 +3,9 @@ const path = require("path");
 const uploadController = require('../controller/uploadController');
 const upload = require("../middleware/geoTiffUpload");
 const geoJSONUpload = require("../middleware/geoJsonUpload");
+const fileController = require('../controller/fileController');
 
-const uploadRouter = Router();
+const fileRouter = Router();
 
 const routeFile = (req, res, next) => {
 
@@ -30,6 +31,14 @@ const routeFile = (req, res, next) => {
     });
 };
 
-uploadRouter.post("/upload", routeFile);
+fileRouter.post("/upload", routeFile);
 
-module.exports = uploadRouter;
+fileRouter.get('/tiff', fileController.getAllTiffFileInfo);
+
+fileRouter.get('/json', fileController.getAllJsonFileInfo);
+
+//fileRouter.delete('/json/:id', );
+
+//fileRouter.delete('/tiff/:id', );
+
+module.exports = fileRouter;

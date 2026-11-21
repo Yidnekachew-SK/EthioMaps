@@ -29,7 +29,7 @@ function SignUp() {
 
             localStorage.setItem("token", data.token);
 
-            window.location.href = "/upload";
+            window.location.href = "/dashboard";
         } catch (err) {
             console.error(err);
         }

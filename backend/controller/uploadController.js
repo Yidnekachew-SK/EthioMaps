@@ -1,5 +1,4 @@
 const path = require("path");
-const fs = require("fs");
 const fileService = require('../services/fileService');
 const geoJSONService = require("../services/geoJsonService");
 

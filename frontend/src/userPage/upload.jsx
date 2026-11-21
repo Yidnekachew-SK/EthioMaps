@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import './styles/upload.css';
-import Nav from './components/nav';
+import '../styles/upload.css';
 
 function UploadFile() {
     const [fileName, setFileName] = useState("");
@@ -55,7 +54,6 @@ function UploadFile() {
 
     return (
         <>
-            <Nav />
             <div className="uploadFormSection">
 
                 <h2>Upload Geospatial File</h2>
