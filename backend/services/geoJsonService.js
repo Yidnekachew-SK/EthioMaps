@@ -240,7 +240,24 @@ async function importGeoJsonDynamic(tableName, geojson) {
     }
 }
 
+async function deleteGeoJsonTable(tableName) {
+    if (!/^[a-z_][a-z0-9_]{0,49}$/.test(tableName)) {
+        throw new Error("Invalid GeoJSON table name");
+    }
+
+    const client = await pool.connect();
+
+    try {
+        await client.query(
+            `DROP TABLE IF EXISTS public."${tableName}"`
+        );
+    } finally {
+        client.release();
+    }
+}
+
 module.exports = {
     importGeoJsonDynamic,
-    createTableName
+    createTableName,
+    deleteGeoJsonTable
 };

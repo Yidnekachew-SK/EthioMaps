@@ -37,8 +37,8 @@ fileRouter.get('/tiff', fileController.getAllTiffFileInfo);
 
 fileRouter.get('/json', fileController.getAllJsonFileInfo);
 
-//fileRouter.delete('/json/:id', );
+fileRouter.delete('/json/:id', fileController.deleteJsonFile);
 
-//fileRouter.delete('/tiff/:id', );
+fileRouter.delete('/tiff/:id', fileController.deleteTiffFile);
 
 module.exports = fileRouter;

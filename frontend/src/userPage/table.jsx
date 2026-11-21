@@ -1,10 +1,40 @@
 import { useState, useEffect } from "react"
 import Button from "../components/button";
 
+const HandleDelete = async (id, fileType, onSuccess) => {
+    const confirmed = window.confirm(`Are you sure you want to delete this file?`);
+
+    if (!confirmed) return;
+
+    try {
+        const endpoint = fileType === "tiff" ? "tiff" : "json";
+
+        const response = await fetch(`http://localhost:3000/files/${endpoint}/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to delete file");
+        }
+
+        alert(data.message);
+        onSuccess();
+
+    } catch (error) {
+        console.error("Delete error:", error);
+        alert(error.message);
+    }
+};
+
 export function RasterDataTable() {
     const [tiffData, setTiffData] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+    const [refresh, setRefresh] = useState(false);
 
     useEffect(() => {
         const fetchTiffFiles = async () => {
@@ -26,7 +56,7 @@ export function RasterDataTable() {
         };
 
         fetchTiffFiles();
-    }, []);
+    }, [refresh]);
 
     if (loading) { return <p>Loading TIFF files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
@@ -64,8 +94,10 @@ export function RasterDataTable() {
                                     <td>
                                         {new Date( data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button type={'button'} name={'Update'} className={'updateButton'}/></td>
-                                    <td><Button type={'button'} name={'Delete'} className={'deleteButton'}/></td>
+                                    <td><Button key={ data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={ data.id} type={'button'} name={'Delete'} 
+                                        className={'deleteButton'} 
+                                        onClick={() => HandleDelete(data.id, "tiff", () => setRefresh(prev => !prev))}/></td>
                                 </tr>
                             ))}
                         </tbody>
@@ -80,6 +112,7 @@ export function VectorDataTable() {
     const [jsonData, setJsonData] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+    const [refresh, setRefresh] = useState(false);
 
     useEffect(() => {
         const fetchJsonFiles = async () => {
@@ -101,7 +134,7 @@ export function VectorDataTable() {
         };
 
         fetchJsonFiles();
-    }, []);
+    }, [refresh]);
 
     if (loading) { return <p>Loading TIFF files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
@@ -139,8 +172,10 @@ export function VectorDataTable() {
                                     <td>
                                         {new Date( data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button type={'button'} name={'Update'} className={'updateButton'}/></td>
-                                    <td><Button type={'button'} name={'Delete'} className={'deleteButton'}/></td>
+                                    <td><Button key={ data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={ data.id} type={'button'} name={'Delete'} 
+                                        className={'deleteButton'} 
+                                        onClick={() => HandleDelete(data.id, "json", () => setRefresh(prev => !prev))}/></td>
                                 </tr>
                             ))}
                         </tbody>

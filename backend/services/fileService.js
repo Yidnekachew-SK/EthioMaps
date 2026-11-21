@@ -30,6 +30,18 @@ async function getAllJsonFilesInfo() {
     return await prisma.geoJsonFiles.findMany();
 }
 
+async function getTiffFileById(id) {
+    return await prisma.geoTiffFiles.findUnique({
+        where: { id }
+    });
+}
+
+async function getJsonFileById(id) {
+    return await prisma.geoJsonFiles.findUnique({
+        where: { id }
+    });
+}
+
 async function deleteTiffFileInfo(id) {
     await prisma.geoTiffFiles.delete({
         where: { id }
@@ -40,7 +52,6 @@ async function deleteJsonFileInfo(id) {
     await prisma.geoJsonFiles.delete({
         where: { id }
     })
-    // deleting the associated table is also needed
 }
 
 module.exports = {
@@ -48,6 +59,8 @@ module.exports = {
     storeGeoJSONFileInfo,
     getAllTiffFilesInfo,
     getAllJsonFilesInfo,
+    getTiffFileById,
+    getJsonFileById,
     deleteTiffFileInfo,
     deleteJsonFileInfo
 }
