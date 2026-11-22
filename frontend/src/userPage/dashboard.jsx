@@ -20,14 +20,17 @@ function Dashboard() {
                 <div className="sidebar">
                     <h2>EthioMaps</h2>
                     <div className="menu">
-                        <p onClick={() => handleClick('upload')}>Upload</p>
+                        <p className={`hover ${option === 'upload' ? 'selected' : ''}`}
+                            onClick={() => handleClick('upload')}>Upload</p>
                         <p>Data</p>
                         <div className="dataOptions">
-                            <p onClick={() => handleClick('raster')}>Raster</p>
-                            <p onClick={() => handleClick('vector')}>Vector</p>
+                            <p className={`hover ${option === 'raster' ? 'selected' : ''}`}
+                                onClick={() => handleClick('raster')}>Raster</p>
+                            <p className={`hover ${option === 'vector' ? 'selected' : ''}`}
+                                onClick={() => handleClick('vector')}>Vector</p>
                         </div>
                         
-                        <button type="button">Logout</button>
+                        <button type="button" className="logoutButton">Logout</button>
                     </div>
                 </div>
                 <div className="mainSection">

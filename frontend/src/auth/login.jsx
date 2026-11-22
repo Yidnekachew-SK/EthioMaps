@@ -36,15 +36,17 @@ function Login() {
             <Nav />
             <div className="formSection">
                 <form className="loginForm" onSubmit={handleLogin}>
+                    <h2>Welcome back</h2>
+                    <p className="formDescription">Enter your details to log in.</p>
                     <div>
                         <label htmlFor="username">Username: </label>
-                        <input type="text" name="username" id="username" 
+                        <input type="text" name="username" id="username" placeholder="Enter your username"
                             value={username} onChange={(e) => setUsername(e.target.value)} />
                         {errors[0] && <p className="error">{errors[0]}</p>}
                     </div>
                     <div>
                         <label htmlFor="password">Password: </label>
-                        <input type="password" name="password" id="password" 
+                        <input type="password" name="password" id="password" placeholder="Enter your password"
                             value={password} onChange={(e) => setPassword(e.target.value)}/>
                         {errors[1] && <p className="error">{errors[1]}</p>}
                     </div>

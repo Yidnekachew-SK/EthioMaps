@@ -1,45 +1,106 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
 .formSection {
-    min-height: 90vh;
+    min-height: calc(100vh - 70px);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: #f6f7fc;
+    padding: 40px 20px;
+    margin: 0;
 }
 
 .loginForm, .signupForm {
-    width: 30%;
-    padding: 20px 30px;
-    border: 1px solid gray;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    padding: 44px 40px 85px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 26px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.03);
 }
 
-.loginForm div {
+.loginForm h2 {
+    font-size: 32px;
+    color: #1e293b;
+    margin: 0;
+}
+
+.formDescription {
+    font-size: 14px;
+    color: #718096;
+    margin: -12px 0 5px;
+}
+
+.loginForm div,
+.signupForm div {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 10px;
 }
 
-input {
-    height: 25px;
-}
-
-label {
-    padding: 3px 5px;
+.loginForm label,
+.signupForm label {
+    padding: 0;
     font-size: 16px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.loginForm input,
+.signupForm input {
+    width: 100%;
+    height: 45px;
+    padding: 0 14px;
+    border: 1px solid #dce1e8;
+    border-radius: 9px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #303947;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.loginForm input:focus,
+.signupForm input:focus {
+    border-color: #818ebd;
+    box-shadow: 0 0 0 3px rgba(36, 80, 237, 0.1);
+}
+
+.loginForm input::placeholder,
+.signupForm input::placeholder {
+    color: #9299a8;
+}
+
+.loginForm button,
+.signupForm button {
+    width: 100%;
+    height: 51px;
+    align-self: stretch;
+    margin: 15px 0 0;
+    padding: 10px;
+    border: none;
+    border-radius: 9px;
+    background-color: #2049ed;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.loginForm button:hover,
+.signupForm button:hover {
+    background-color: #173bd0;
 }
 
 .error {
-    color: red;
+    color: #e53935;
     font-size: 13px;
-    margin: 2px 5px;
-}
-
-form button {
-    align-self: center;
-    padding: 5px 10px;
-    margin: 10px 5px;
-    font-size: 18px;
+    margin: 2px 0;
 }

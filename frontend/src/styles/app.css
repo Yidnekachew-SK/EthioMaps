@@ -1,20 +1,21 @@
 nav {
-    padding: 5px 10px;
-    margin-bottom: 10px;
+    height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid gray;
+    padding: 0 65px;
+    background-color: white;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .title {
-    font-size: 20px;
-    padding: 2px;
-    font-family:Georgia, 'Times New Roman', Times, serif;
+    color: #5673a2;
+    font-size: 32px;
+    margin: 0;
 }
 
 .navigationLinks {
-    font-size: 17px;
+    font-size: 20px;
     display: flex;
     justify-content: space-evenly;
     gap: 10px;

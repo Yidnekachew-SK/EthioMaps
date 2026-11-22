@@ -38,7 +38,7 @@ const processGeoJSON = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            message: "GeoJSON uploaded and imported successfully.",
+            message: "GeoJSON file uploaded successfully.",
             tableName: result.tableName,
             featureCount: result.featureCount
         });

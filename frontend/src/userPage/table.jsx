@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import Button from "../components/button";
+import '../styles/tableStyles.css';
 
 const HandleDelete = async (id, fileType, onSuccess) => {
     const confirmed = window.confirm(`Are you sure you want to delete this file?`);
@@ -58,7 +59,7 @@ export function RasterDataTable() {
         fetchTiffFiles();
     }, [refresh]);
 
-    if (loading) { return <p>Loading TIFF files information...</p>; }
+    if (loading) { return <p>Loading GeoTIFF files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
 
     return(
@@ -66,7 +67,7 @@ export function RasterDataTable() {
             {tiffData.length === 0 ? (
                 <p>No TIFF files found.</p>
             ) : (
-                <div style={{ overflowX: "auto" }}>
+                <div className="tableContainer">
                     <table>
                         <thead>
                             <tr>
@@ -83,19 +84,19 @@ export function RasterDataTable() {
 
                         <tbody>
                             { tiffData.map(( data) => (
-                                <tr key={ data.id}>
-                                    <td>{ data.id}</td>
-                                    <td>{ data.name}</td>
-                                    <td>{ data.type}</td>
+                                <tr key={data.id}>
+                                    <td className="dimColor">{data.id}</td>
+                                    <td>{data.name}</td>
+                                    <td>{data.type}</td>
                                     <td>
-                                        { data.fileSizeInMb}
+                                        {`${data.fileSizeInMb} Mb`}
                                     </td>
-                                    <td>{ data.filePath}</td>
+                                    <td className="dimColor">{data.filePath}</td>
                                     <td>
-                                        {new Date( data.createdAt).toLocaleString()}
+                                        {new Date(data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button key={ data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
-                                    <td><Button key={ data.id} type={'button'} name={'Delete'} 
+                                    <td><Button key={data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
                                         onClick={() => HandleDelete(data.id, "tiff", () => setRefresh(prev => !prev))}/></td>
                                 </tr>
@@ -136,7 +137,7 @@ export function VectorDataTable() {
         fetchJsonFiles();
     }, [refresh]);
 
-    if (loading) { return <p>Loading TIFF files information...</p>; }
+    if (loading) { return <p>Loading GeoJSON files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
 
     return(
@@ -144,7 +145,7 @@ export function VectorDataTable() {
            {jsonData.length === 0 ? (
                 <p>No TIFF files found.</p>
             ) : (
-                <div style={{ overflowX: "auto" }}>
+                <div className="tableContainer">
                     <table>
                         <thead>
                             <tr>
@@ -161,19 +162,19 @@ export function VectorDataTable() {
 
                         <tbody>
                             { jsonData.map(( data) => (
-                                <tr key={ data.id}>
-                                    <td>{ data.id}</td>
-                                    <td>{ data.name}</td>
-                                    <td>{ data.type}</td>
-                                    <td>
-                                        { data.tableName}
+                                <tr key={data.id}>
+                                    <td className="dimColor">{ data.id}</td>
+                                    <td>{data.name}</td>
+                                    <td>{data.type}</td>
+                                    <td className="dimColor">
+                                        {data.tableName}
                                     </td>
-                                    <td>{ data.fileSizeInKb}</td>
+                                    <td>{`${data.fileSizeInKb} Kb`}</td>
                                     <td>
-                                        {new Date( data.createdAt).toLocaleString()}
+                                        {new Date(data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button key={ data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
-                                    <td><Button key={ data.id} type={'button'} name={'Delete'} 
+                                    <td><Button key={data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
                                         onClick={() => HandleDelete(data.id, "json", () => setRefresh(prev => !prev))}/></td>
                                 </tr>
