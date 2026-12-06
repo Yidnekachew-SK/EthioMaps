@@ -1,7 +1,6 @@
-
 .uploadFormSection {
+    width: 100%;
     max-width: 500px;
-    margin: 30px auto;
     padding: 25px;
     background: white;
     border-radius: 10px;

@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import '../styles/authStyles.css';
 import Nav from '../components/nav';
 
 function SignUp() {
     const [signupInfo, setSignupInfo] = useState({ name:"", username:"", password:"" });
     const [errors, setErrors] = useState([]);
+    const navigate = useNavigate();
 
     const handleSignup = async function(e) {
         e.preventDefault();
@@ -29,7 +31,7 @@ function SignUp() {
 
             localStorage.setItem("token", data.token);
 
-            window.location.href = "/dashboard";
+            navigate("/dashboard");
         } catch (err) {
             console.error(err);
         }

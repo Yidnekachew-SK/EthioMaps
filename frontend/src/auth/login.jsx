@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import '../styles/authStyles.css';
 import Nav from '../components/nav';
 
@@ -6,6 +7,7 @@ function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState(["", ""]);
+    const navigate = useNavigate();
 
     const handleLogin = async function(e) {
         e.preventDefault();
@@ -26,7 +28,7 @@ function Login() {
 
             localStorage.setItem("token", data.token);
 
-            window.location.href = "/dashboard";
+            navigate("/dashboard");
         } catch (err) {
             console.error(err);
         }
@@ -41,13 +43,13 @@ function Login() {
                     <div>
                         <label htmlFor="username">Username: </label>
                         <input type="text" name="username" id="username" placeholder="Enter your username"
-                            value={username} onChange={(e) => setUsername(e.target.value)} />
+                            value={username} onChange={(e) => setUsername(e.target.value)} required/>
                         {errors[0] && <p className="error">{errors[0]}</p>}
                     </div>
                     <div>
                         <label htmlFor="password">Password: </label>
                         <input type="password" name="password" id="password" placeholder="Enter your password"
-                            value={password} onChange={(e) => setPassword(e.target.value)}/>
+                            value={password} onChange={(e) => setPassword(e.target.value)} required/>
                         {errors[1] && <p className="error">{errors[1]}</p>}
                     </div>
                     <button type="submit">Login</button>
