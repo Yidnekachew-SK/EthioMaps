@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import '../styles/upload.css';
 
-function UploadFile() {
-    const [fileName, setFileName] = useState("");
+function UploadFile({ isUpdate = false, fileId = null, initialFileName = "", fileType = null, onClose, onSuccess}) {
+    const [fileName, setFileName] = useState(initialFileName);
     const [file, setFile] = useState(null);
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
@@ -10,7 +10,7 @@ function UploadFile() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!fileName || !file) {
+        if ((!isUpdate && !fileName.trim()) || !file) {
             setMessage("Please enter a file name and select a file.");
             return;
         }
@@ -24,8 +24,19 @@ function UploadFile() {
             setLoading(true);
             setMessage("");
 
-            const response = await fetch("http://localhost:3000/files/upload", {
-                method: "POST",
+            let url;
+            let method;
+
+            if (isUpdate) {
+                url = `http://localhost:3000/files/${fileType}/${fileId}`;
+                method = "PUT";
+            } else {
+                url = "http://localhost:3000/files/upload";
+                method = "POST";
+            }
+
+            const response = await fetch(url, {
+                method: method,
                 headers: {
                     "file-name": file.name
                 },
@@ -35,15 +46,22 @@ function UploadFile() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message || "Upload failed");
+                throw new Error(data.message || "Operation failed");
             }
 
             setMessage(data.message);
 
+            if (onSuccess) {
+                onSuccess();
+            }
+
             setFileName("");
             setFile(null);
-
             e.target.reset();
+
+            if (onClose) {
+                onClose();
+            }
 
         } catch (error) {
             setMessage(error.message);
@@ -56,7 +74,9 @@ function UploadFile() {
         <>
             <div className="uploadFormSection">
 
-                <h2>Upload Geospatial File</h2>
+                <h2>
+                    {isUpdate ? "Update Geospatial File" : "Upload Geospatial File"}
+                </h2>
 
                 <form onSubmit={handleSubmit}>
 
@@ -67,6 +87,7 @@ function UploadFile() {
                             placeholder="Enter file name"
                             value={fileName}
                             onChange={(e) => setFileName(e.target.value)}
+                            disabled={isUpdate}
                             required
                         />
                     </div>
@@ -75,7 +96,13 @@ function UploadFile() {
                         <label>Select File</label>
                         <input
                             type="file"
-                            accept=".geojson,.json,.tif,.tiff"
+                            accept={
+                                fileType === "tiff"
+                                    ? ".tif,.tiff"
+                                    : fileType === "json"
+                                        ? ".geojson,.json"
+                                        : ".geojson,.json,.tif,.tiff"
+                            }
                             onChange={(e) => setFile(e.target.files[0])}
                             required
                         />
@@ -88,7 +115,11 @@ function UploadFile() {
                     )}
 
                     <button type="submit" disabled={loading}>
-                        {loading ? "Uploading..." : "Upload File"}
+                        {loading
+                            ? "Processing..."
+                            : isUpdate
+                                ? "Update File"
+                                : "Upload File"}
                     </button>
 
                     {message && (

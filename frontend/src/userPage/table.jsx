@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import Button from "../components/button";
+import UploadFile from "./upload";
 import '../styles/tableStyles.css';
 
 const HandleDelete = async (id, fileType, onSuccess) => {
@@ -37,6 +38,9 @@ export function RasterDataTable() {
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(false);
 
+    const [showUpdateForm, setShowUpdateForm] = useState(false);
+    const [selectedFile, setSelectedFile] = useState(null);
+
     useEffect(() => {
         const fetchTiffFiles = async () => {
             try {
@@ -66,13 +70,14 @@ export function RasterDataTable() {
         <>
             {tiffData.length === 0 ? (
                 <p>No TIFF files found.</p>
-            ) : (
+            ) : (!showUpdateForm &&
                 <div className="tableContainer">
                     <table>
                         <thead>
                             <tr>
                                 <th>ID</th>
                                 <th>Name</th>
+                                <th>Original Name</th>
                                 <th>Type</th>
                                 <th>File Size</th>
                                 <th>File Path</th>
@@ -87,6 +92,7 @@ export function RasterDataTable() {
                                 <tr key={data.id}>
                                     <td className="dimColor">{data.id}</td>
                                     <td>{data.name}</td>
+                                    <td>{data.originalName}</td>
                                     <td>{data.type}</td>
                                     <td>
                                         {`${data.fileSizeInMb} Mb`}
@@ -95,15 +101,33 @@ export function RasterDataTable() {
                                     <td>
                                         {new Date(data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button key={data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={data.id} type={'button'} name={'Update'} 
+                                        className={'updateButton'}
+                                        onClick={() => {
+                                            setSelectedFile({ id: data.id, name: data.name, type: "tiff" });
+                                            setShowUpdateForm(true);
+                                        }}
+                                    /></td>
                                     <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
-                                        onClick={() => HandleDelete(data.id, "tiff", () => setRefresh(prev => !prev))}/></td>
+                                        onClick={() => HandleDelete(data.id, "tiff", () => setRefresh(prev => !prev))}/>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+            )}
+
+            {showUpdateForm && selectedFile && (
+                <UploadFile
+                    isUpdate={true}
+                    fileId={selectedFile.id}
+                    initialFileName={selectedFile.name}
+                    fileType={selectedFile.type}
+                    onClose={() => setShowUpdateForm(false)}
+                    onSuccess={() => setRefresh(prev => !prev)}
+                />
             )}
         </>
     )
@@ -114,6 +138,9 @@ export function VectorDataTable() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(false);
+
+    const [showUpdateForm, setShowUpdateForm] = useState(false);
+    const [selectedFile, setSelectedFile] = useState(null);
 
     useEffect(() => {
         const fetchJsonFiles = async () => {
@@ -144,7 +171,7 @@ export function VectorDataTable() {
         <>
            {jsonData.length === 0 ? (
                 <p>No TIFF files found.</p>
-            ) : (
+            ) : (!showUpdateForm &&
                 <div className="tableContainer">
                     <table>
                         <thead>
@@ -173,15 +200,31 @@ export function VectorDataTable() {
                                     <td>
                                         {new Date(data.createdAt).toLocaleString()}
                                     </td>
-                                    <td><Button key={data.id} type={'button'} name={'Update'} className={'updateButton'}/></td>
+                                    <td><Button key={data.id} type={'button'} name={'Update'} 
+                                        className={'updateButton'}
+                                        onClick={() => {
+                                            setSelectedFile({ id: data.id, type: "json" });
+                                            setShowUpdateForm(true);
+                                        }}
+                                    /></td>
                                     <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
-                                        onClick={() => HandleDelete(data.id, "json", () => setRefresh(prev => !prev))}/></td>
+                                        onClick={() => HandleDelete(data.id, "json", () => setRefresh(prev => !prev))}/>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+            )}
+            {showUpdateForm && selectedFile && (
+                <UploadFile
+                    isUpdate={true}
+                    fileId={selectedFile.id}
+                    fileType={selectedFile.type}
+                    onClose={() => setShowUpdateForm(false)}
+                    onSuccess={() => setRefresh(prev => !prev)}
+                />
             )}
         </>
     )

@@ -54,6 +54,19 @@ async function deleteJsonFileInfo(id) {
     })
 }
 
+async function updateTiffFileInfo(id, fileData) {
+    return await prisma.geoTiffFiles.update({
+        where: {
+            id: Number(id)
+        },
+        data: {
+            originalName: fileData.originalName,
+            filePath: fileData.filePath,
+            fileSizeInKb: fileData.fileSizeInKb
+        }
+    });
+}
+
 module.exports = {
     storeTiffFileInfo,
     storeGeoJSONFileInfo,
@@ -62,5 +75,6 @@ module.exports = {
     getTiffFileById,
     getJsonFileById,
     deleteTiffFileInfo,
-    deleteJsonFileInfo
+    deleteJsonFileInfo,
+    updateTiffFileInfo
 }
