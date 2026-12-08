@@ -1,0 +1,49 @@
+* {
+    border: 1px solid red;
+}
+
+.displayPage {
+    display: grid;
+    grid-template-rows: 70px minmax(500px, 1fr);
+}
+
+.headerSection {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.headerNavigation {
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.headerOptions {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+.mainDisplaySection {
+    display: grid;
+    grid-template-columns: 320px minmax(500px, 1fr);
+}
+
+.categoryContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+}
+
+.categoryOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.checkboxOptions {
+    display: flex;
+    align-items: center;
+}
