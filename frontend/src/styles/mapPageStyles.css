@@ -10,6 +10,18 @@
 .headerSection {
     display: grid;
     grid-template-columns: 320px minmax(0, 1fr);
+    padding: 15px 20px;
+}
+
+.pageTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pageTitle h2 {
+    font-size: 28px;
+    margin: 5px 0;
 }
 
 .headerNavigation {
@@ -26,9 +38,18 @@
     gap: 20px;
 }
 
+.headerOptions p {
+    margin: 2px;
+}
+
 .mainDisplaySection {
     display: grid;
     grid-template-columns: 320px minmax(500px, 1fr);
+}
+
+/* Sidebar styles */
+.sidebarSection {
+    padding: 9px;
 }
 
 .categoryContainer {
@@ -38,12 +59,85 @@
     gap: 7px;
 }
 
+.category {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.category > :first-child {
+    display: grid;
+    grid-template-columns: 0.1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+}
+
+.categoryDescription {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 3px;
+}
+
+.categoryDescription div p {
+    margin: 2px;
+}
+
+.categoryTitle {
+    font-size: 18px;
+}
+
+.dropdownButton {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
 .categoryOptions {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    padding: 10px 5px;
 }
 
 .checkboxOptions {
     display: flex;
     align-items: center;
+    margin: 5px 2px;
+}
+
+.checkboxOptions p {
+    margin: 2px 0;
+}
+
+.reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+/* Map display styles */
+.mapTools {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.options div {
+    display: flex;
+    align-items: center;
+    padding: 7px 12px;
+}
+
+.options div p {
+    margin: 2px;
 }
