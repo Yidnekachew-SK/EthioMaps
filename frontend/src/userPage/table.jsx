@@ -78,7 +78,6 @@ export function RasterDataTable() {
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Original Name</th>
-                                <th>Type</th>
                                 <th>File Size</th>
                                 <th>File Path</th>
                                 <th>Uploaded At</th>
@@ -93,7 +92,6 @@ export function RasterDataTable() {
                                     <td className="dimColor">{data.id}</td>
                                     <td>{data.name}</td>
                                     <td>{data.originalName}</td>
-                                    <td>{data.type}</td>
                                     <td>
                                         {`${data.fileSizeInMb} Mb`}
                                     </td>

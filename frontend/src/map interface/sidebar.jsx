@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Layers, CloudSunRain, Road, Droplets, Castle, Menu, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
-import CategoryOptions from '../components/categoryOptions';
+import CategoryOptions from './categoryOptions';
 
-function Sidebar() {
+function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
     const [visibleOption, setVisibleOption] = useState('adminstration');
 
     const HandleVisibility = (option) => {
@@ -31,7 +31,9 @@ function Sidebar() {
                         </div>
                         { visibleOption === 'adminstration' && 
                             <CategoryOptions name="Adminstration"
-                                options={['Regions', 'Zones', 'Cities']} className="categoryOptions" />
+                                options={['Regions', 'Zones', 'Cities']} className="categoryOptions" 
+                                onOptionSelect={onOptionSelect} selectedLayers={selectedLayers}
+                                loadingLayer={loadingLayer} />
                         }
                     </div>
                     <div className='category'>
@@ -50,7 +52,8 @@ function Sidebar() {
                         </div>
                         { visibleOption === 'climate' && 
                             <CategoryOptions name="Climate"
-                                options={['Temprature', 'Rainfall']} className="categoryOptions" />
+                                options={['Temprature', 'Rainfall']} className="categoryOptions" 
+                                onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} loadingLayer={loadingLayer}/>
                         }
                     </div>
                     <div className='category'>
@@ -69,7 +72,8 @@ function Sidebar() {
                         </div>
                         { visibleOption === 'road' && 
                             <CategoryOptions name="Roads"
-                                options={['Roads', 'Railroads']} className="categoryOptions" />
+                                options={['Roads', 'Railroads']} className="categoryOptions" 
+                                onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} loadingLayer={loadingLayer} />
                         }
                     </div>
                     <div className='category'>
@@ -88,7 +92,8 @@ function Sidebar() {
                         </div>
                         { visibleOption === 'water' && 
                             <CategoryOptions name="WaterBody"
-                                options={['Rivers', 'Lakes']} className="categoryOptions" />
+                                options={['Rivers', 'Lakes']} className="categoryOptions" 
+                                onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} loadingLayer={loadingLayer} />
                         }
                     </div>
                     <div className='category'>
@@ -108,7 +113,8 @@ function Sidebar() {
                         { visibleOption === 'heritage' && 
                             <CategoryOptions name="Heritage"
                                 options={['UNESCO sites', 'National Parks', 'Tourist sites']}
-                                className="categoryOptions" />
+                                className="categoryOptions" onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} 
+                                loadingLayer={loadingLayer}/>
                         }
                     </div>
                     <div className='category'>
@@ -128,7 +134,8 @@ function Sidebar() {
                         </div>
                         { visibleOption === 'other' && 
                             <CategoryOptions name="Others"
-                                options={['Land cover', 'Population', 'Altitude']} className="categoryOptions" />
+                                options={['Land cover', 'Population', 'Altitude']} className="categoryOptions" 
+                                onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} loadingLayer={loadingLayer} />
                         }
                     </div>
                 </div>

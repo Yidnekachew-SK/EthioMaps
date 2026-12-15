@@ -6,6 +6,7 @@ const methodOverride = require('method-override');
 
 const authRouter = require('./routes/authRoutes');
 const fileRouter = require("./routes/fileRoutes");
+const mapRouter = require("./routes/mapRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,7 @@ app.use(methodOverride('_method'));
 
 app.use("/", authRouter);
 app.use("/files", fileRouter);
+app.use("/map", mapRouter);
 
 app.listen(PORT, (error) => {
     if (error) {
