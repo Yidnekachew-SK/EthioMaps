@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MapContainer, GeoJSON, LayersControl } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import GeoTiffLayer from './geoTiffLayer';
 
 function MapDisplay({ layers = [] }) {
     const [baseMapData, setBaseMapData] = useState(null);
@@ -67,14 +68,28 @@ function MapDisplay({ layers = [] }) {
                 )}
 
                 <LayersControl position="topright">
-                    {layers?.map(layer => (
-                        <LayersControl.Overlay key={layer.tableName} name={layer.name} checked={true} >
-                            <GeoJSON
-                                data={layer.data}
-                                style={layerStyle}
-                            />
-                        </LayersControl.Overlay>
-                    ))}
+                    {layers?.map(layer => {
+                        if (layer.type === "geojson") {
+                            return (
+                                <GeoJSON
+                                    key={layer.tableName}
+                                    data={layer.data}
+                                    style={layerStyle}
+                                />
+                            );
+                        }
+
+                        if (layer.type === "geotiff") {
+                            return (
+                                <GeoTiffLayer
+                                    key={layer.id}
+                                    url={layer.url}
+                                />
+                            );
+                        }
+
+                        return null;
+                    })}
                 </LayersControl>
 
             </MapContainer>

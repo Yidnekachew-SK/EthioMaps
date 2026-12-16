@@ -13,33 +13,32 @@ function MapDisplayPage() {
     const [error, setError] = useState("");
 
     const tableNames = {
-        "Regions": "regions",
-        "Zones": "zones",
-        "Cities": "cities",
+        "Regions": { name: "regions", type: "geojson" },
+        "Zones": { name: "zones", type: "geojson" },
+        "Cities": { name: "cities", type: "geojson" },
         //"Temprature": "temperature",
         //"Rainfall": "rainfall",
-        "Roads": "roads",
-        "Railroads": "railroads",
-        "Rivers": "rivers",
-        "Lakes": "lakes",
+        "Roads": { name: "roads", type: "geojson" },
+        "Railroads": { name: "railroads", type: "geojson" },
+        "Rivers": { name: "rivers", type: "geojson" },
+        "Lakes": { name: "lakes", type: "geojson" },
         //"UNESCO sites": "unesco_sites",
         //"National Parks": "national_parks",
         //"Tourist sites": "tourist_sites",
-        //"Land cover": "land_cover",
-        //"Population": "population",
-        //"Altitude": "altitude"
+        "Land cover": { prefix: "landcover", type: "geotiff" },
+        "Population": { prefix: "population", type: "geotiff" },
+        "Altitude": { prefix: "altitude", type: "geotiff" }
     };
 
+    
     const HandleOptionSelect = async (option, isChecked) => {
-        const tableName = tableNames[option];
-        console.log("Selected option:", option);
-        console.log("Checkbox checked:", isChecked);
+        const config = tableNames[option];
 
-        if (!tableName) {
-            setError(`No database table configured for ${option}.`);
+        if (!config) {
+            setError(`No configuration for ${option}.`);
+            console.error("Layer configuration not found:", option);
             return;
         }
-
         setError("");
 
         if (!isChecked) {
@@ -47,49 +46,81 @@ function MapDisplayPage() {
             return;
         }
 
-        if (layers.some(layer => layer.name === option)) { return }
-        setLoadingLayer(option);
-
         try {
-            const response = await fetch(`http://localhost:3000/map/mapData/${encodeURIComponent(tableName)}`);
+            setLoadingLayer(option);
 
-            const result = await response.json();
+            if (config.type === "geojson") {
+                const response = await fetch(`http://localhost:3000/map/mapData/${encodeURIComponent(config.name)}`);
 
-            if (!response.ok) {
-                throw new Error(
-                    result.message || `Could not load ${option}.`
-                );
-            }
+                const result = await response.json();
 
-            if ( !result.data ||
-                result.data.type !== "FeatureCollection" ||
-                !Array.isArray(result.data.features)
-            ) {
-                throw new Error(`Invalid GeoJSON returned for ${option}.`);
-            }
-
-            setLayers(previous => {
-                if (previous.some(layer => layer.name === option)) {
-                    return previous;
+                if (!response.ok) {
+                    throw new Error(result.message || "Failed to load GeoJSON");
                 }
 
-                return [...previous,
-                    {
-                        name: option,
-                        tableName,
-                        data: result.data
+                setLayers(previous => {
+                    if (previous.some(layer => layer.name === option)) {
+                        return previous;
                     }
-                ];
-            });
 
-        } catch (err) {
-            console.error(`Error loading ${option}:`, err);
-            setError(err.message);
+                    return [ ...previous,
+                        {
+                            type: "geojson",
+                            name: option,
+                            tableName: config.name,
+                            data: result.data
+                        }
+                    ];
+                });
+            }
 
+            else if (config.type === "geotiff") {
+                const response = await fetch('http://localhost:3000/files/tiff');
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Failed to retrieve TIFF files");
+                }
+
+                const prefix = config.prefix.toLowerCase();
+
+                const tiffFile = result.find(file => {
+                    const filename = file.filePath.split(/[\\/]/).pop().toLowerCase();
+
+                    return filename.startsWith(prefix + "-");
+                });
+
+                if (!tiffFile) {
+                    throw new Error(`No TIFF file found beginning with ${prefix}`);
+                }
+
+                const filePath = tiffFile.filePath.replace(/\\/g, "/");
+
+                setLayers(previous => {
+                    if (previous.some(layer => layer.name === option)) {
+                        return previous;
+                    }
+
+                    return [ ...previous,
+                        {
+                            type: "geotiff",
+                            name: option,
+                            id: tiffFile.id,
+                            url: `http://localhost:3000/${filePath}`
+                        }
+                    ];
+                });
+            }
+
+        } catch (error) {
+            console.error("Layer loading error:", error);
+            alert(error.message);
         } finally {
             setLoadingLayer(null);
         }
     };
+
 
     return (
         <>
