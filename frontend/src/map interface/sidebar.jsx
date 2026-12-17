@@ -11,9 +11,9 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
 
     return (
         <div className="sidebarSection">
-            <input type="text" name="findLayer" placeholder='Find a Layer' />
+            <input type="text" name="findLayer" className='findLayerInput' placeholder='Find a Layer...'/>
             <div>
-                <p>Map Categories</p>
+                <p className='mapCategoriesText' >Map Categories</p>
                 <div className='categoryContainer'>
                     <div className='category'>
                         <div>
@@ -21,7 +21,7 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
                             <div className='categoryDescription'>
                                 <div>
                                     <p className='categoryTitle'>Adminstration</p>
-                                    <p>Regions & Zones</p>
+                                    <p className='extraCategoryDescription'>Regions & Zones</p>
                                 </div>
                                 { visibleOption === 'adminstration' ? 
                                     <ChevronUp onClick={() => HandleVisibility('null')} className='dropdownButton' /> :
@@ -140,10 +140,7 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
                     </div>
                 </div>
             </div>
-            <div className='reset'>
-                <RotateCcw />
-                <button type="button">Reset Categories</button>
-            </div>
+                <button type="button" className='resetButton'><RotateCcw />Reset Categories</button>
         </div>
     )
 }

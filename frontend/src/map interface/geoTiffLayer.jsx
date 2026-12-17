@@ -21,6 +21,10 @@ function GeoTiffLayer({ url }) {
                 const buffer = await response.arrayBuffer();
                 const georaster = await parseGeoraster(buffer);
 
+                if (georaster.projection === 32767) {
+                    georaster.projection = 4326;
+                }
+
                 if (cancelled) return;
 
                 rasterLayer = new GeoRasterLayer({

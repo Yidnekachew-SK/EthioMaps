@@ -131,23 +131,25 @@ function MapDisplayPage() {
                         selectedLayers={layers.map(layer => layer.name)} loadingLayer={loadingLayer} 
                     />
                     <div className="mapSection">
-                        <h4>Explore Ethiopia</h4>
-                        <p>Discover the landscapes, connections and stories that shape the nation.</p>
+                        <div className='mapSectionHeader'>
+                            <h4>Explore Ethiopia</h4>
+                            <p className="mapSectionInfo">Discover the landscapes, connections and stories that shape the nation.</p>
 
-                        <div className='mapTools'>
-                            <input type="text" name="search" />
-                            <div className='options'>
-                                <div>
-                                    <Funnel />
-                                    <p>Filter</p>
-                                </div>
-                                <div>
-                                    <Share />
-                                    <p>Share</p>
-                                </div>
-                                <div>
-                                    <Download />
-                                    <p>Export Map</p>
+                            <div className='mapTools'>
+                                <input type="text" name="search" placeholder='Search a place, region or coordinate...'/>
+                                <div className='options'>
+                                    <div>
+                                        <Funnel />
+                                        <p>Filter</p>
+                                    </div>
+                                    <div>
+                                        <Share />
+                                        <p>Share</p>
+                                    </div>
+                                    <div>
+                                        <Download />
+                                        <p>Export Map</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

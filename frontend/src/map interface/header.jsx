@@ -5,7 +5,7 @@ function Header({display, setDisplay}) {
     return (
         <div className="headerSection">
             <div className="pageTitle">
-                <div><Map /></div>
+                <div className="icon headerIcon"><Map /></div>
                 <h2>EthioMaps</h2>
             </div>
 
@@ -15,7 +15,7 @@ function Header({display, setDisplay}) {
                     <p onClick={() => setDisplay('Collection')}>Collections</p>
                     <p onClick={() => setDisplay('About')}>About the atlas</p>
                 </div>
-                <Link to="/">Login</Link>
+                <Link to="/" className="loginLink" >Login</Link>
             </div>
         </div>
     )
