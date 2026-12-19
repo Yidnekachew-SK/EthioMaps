@@ -1,5 +1,6 @@
 const { Pool } = require("pg");
 require("dotenv").config();
+const { prisma } = require('../lib/prisma');
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL
@@ -44,6 +45,26 @@ async function getMapData(tableName) {
     }
 }
 
+async function getCategoryLayers(word) {
+    const [jsonData, tiffData] = await Promise.all([
+        prisma.geoJsonFiles.findMany({
+            where: {
+                name: { startsWith: word, mode: 'insensitive' },
+            },
+            select: { name: true}
+        }),
+        prisma.geoTiffFiles.findMany({
+            where: {
+                name: { startsWith: word, mode: 'insensitive' },
+            },
+            select: { name: true}
+        })
+    ]);
+
+    return [...jsonData, ...tiffData];
+}
+
 module.exports = {
-    getMapData
+    getMapData,
+    getCategoryLayers
 }

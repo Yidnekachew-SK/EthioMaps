@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Layers, CloudSunRain, Road, Droplets, Castle, Menu, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 import CategoryOptions from './categoryOptions';
+import LayerSearch from './layerSearch';
 
 function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
     const [visibleOption, setVisibleOption] = useState('adminstration');
+    const [searchResultVisibility, setSearchResultVisibility] = useState(false);
 
     const HandleVisibility = (option) => {
         setVisibleOption(option);
@@ -11,8 +13,8 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
 
     return (
         <div className="sidebarSection">
-            <input type="text" name="findLayer" className='findLayerInput' placeholder='Find a Layer...'/>
-            <div>
+            <LayerSearch searchResultVisibility={searchResultVisibility} setSearchResultVisibility={setSearchResultVisibility} />
+            <div onClick={() => setSearchResultVisibility(false)}>
                 <p className='mapCategoriesText' >Map Categories</p>
                 <div className='categoryContainer'>
                     <div className='category'>

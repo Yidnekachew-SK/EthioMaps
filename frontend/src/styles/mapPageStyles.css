@@ -75,6 +75,42 @@
     padding: 12px;
 }
 
+.searchSection {
+    position: relative;
+    width: 100%;
+}
+
+.searchDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.searchResult {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.searchResult li,
+.noResult {
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.searchResult li:hover {
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
 .findLayerInput {
     width: 100%;
     height: 35px;
