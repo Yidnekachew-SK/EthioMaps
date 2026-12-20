@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Funnel, Share, Download } from 'lucide-react';
 import Header from './header';
 import Sidebar from './sidebar';
@@ -7,32 +7,35 @@ import MapDisplay from './map';
 
 function MapDisplayPage() {
     const [currentDisplay, setCurrentDisplay] = useState("Map");
-
     const [layers, setLayers] = useState([]);
     const [loadingLayer, setLoadingLayer] = useState(null);
     const [error, setError] = useState("");
+    const [availableLayers, setAvailableLayers] = useState([]);
 
-    const tableNames = {
-        "Regions": { name: "regions", type: "geojson" },
-        "Zones": { name: "zones", type: "geojson" },
-        "Cities": { name: "cities", type: "geojson" },
-        //"Temprature": "temperature",
-        //"Rainfall": "rainfall",
-        "Roads": { name: "roads", type: "geojson" },
-        "Railroads": { name: "railroads", type: "geojson" },
-        "Rivers": { name: "rivers", type: "geojson" },
-        "Lakes": { name: "lakes", type: "geojson" },
-        //"UNESCO sites": "unesco_sites",
-        //"National Parks": "national_parks",
-        //"Tourist sites": "tourist_sites",
-        "Land cover": { prefix: "landcover", type: "geotiff" },
-        "Population": { prefix: "population", type: "geotiff" },
-        "Altitude": { prefix: "altitude", type: "geotiff" }
-    };
+    useEffect(() => {
+        const fetchLayers = async () => {
+            try {
+                const response = await fetch("http://localhost:3000/map/layers");
 
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                setAvailableLayers(data.data);
+
+            } catch (error) {
+                console.error("Error retrieving layers:", error);
+                setError(error.message);
+            }
+        };
+
+        fetchLayers();
+    }, []);
     
     const HandleOptionSelect = async (option, isChecked) => {
-        const config = tableNames[option];
+        const config = availableLayers.find(layer => layer.name.toLowerCase() === option);
 
         if (!config) {
             setError(`No configuration for ${option}.`);
@@ -49,7 +52,7 @@ function MapDisplayPage() {
         try {
             setLoadingLayer(option);
 
-            if (config.type === "geojson") {
+            if (config.type === "GeoJson") {
                 const response = await fetch(`http://localhost:3000/map/mapData/${encodeURIComponent(config.name)}`);
 
                 const result = await response.json();
@@ -74,28 +77,8 @@ function MapDisplayPage() {
                 });
             }
 
-            else if (config.type === "geotiff") {
-                const response = await fetch('http://localhost:3000/files/tiff');
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Failed to retrieve TIFF files");
-                }
-
-                const prefix = config.prefix.toLowerCase();
-
-                const tiffFile = result.find(file => {
-                    const filename = file.filePath.split(/[\\/]/).pop().toLowerCase();
-
-                    return filename.startsWith(prefix + "-");
-                });
-
-                if (!tiffFile) {
-                    throw new Error(`No TIFF file found beginning with ${prefix}`);
-                }
-
-                const filePath = tiffFile.filePath.replace(/\\/g, "/");
+            else if (config.type === "GeoTiff") {
+                const filePath = config.filePath.replace(/\\/g, "/");
 
                 setLayers(previous => {
                     if (previous.some(layer => layer.name === option)) {
@@ -106,7 +89,7 @@ function MapDisplayPage() {
                         {
                             type: "geotiff",
                             name: option,
-                            id: tiffFile.id,
+                            id: config.id,
                             url: `http://localhost:3000/${filePath}`
                         }
                     ];

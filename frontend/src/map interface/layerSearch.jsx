@@ -52,7 +52,13 @@ function LayerSearch ({ onSelect, searchResultVisibility, setSearchResultVisibil
                         (
                             <ul className="searchResult">
                                 {searchResult.map((result, index) => (
-                                    <li key={index}>{result.name}</li>
+                                    <li key={index} 
+                                        onClick={() => {
+                                            onSelect(result.name.toLowerCase(), true);
+                                            setInputData("");
+                                            setSearchResultVisibility(false);
+                                        }} 
+                                    >{result.name}</li>
                                 ))}
                             </ul>
                         )}

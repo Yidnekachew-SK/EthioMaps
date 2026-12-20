@@ -7,4 +7,6 @@ mapRouter.get('/mapData/:name', mapController.getMapData);
 
 mapRouter.get('/layers/:name', mapController.getMatchingLayers);
 
+mapRouter.get('/layers', mapController.getAllLayers)
+
 module.exports = mapRouter

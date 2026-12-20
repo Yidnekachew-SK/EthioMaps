@@ -64,7 +64,21 @@ async function getCategoryLayers(word) {
     return [...jsonData, ...tiffData];
 }
 
+async function getAllOptions() {
+    const [jsonOptions, tiffOptions] = await Promise.all([
+        prisma.geoJsonFiles.findMany({
+            select: { id: true, name: true, type: true, tableName: true}
+        }),
+        prisma.geoTiffFiles.findMany({
+            select: { id: true, name: true, type: true, filePath: true}
+        })
+    ]);
+
+    return [...jsonOptions, ...tiffOptions];
+}
+
 module.exports = {
     getMapData,
-    getCategoryLayers
+    getCategoryLayers,
+    getAllOptions
 }

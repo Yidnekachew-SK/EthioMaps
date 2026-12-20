@@ -12,9 +12,10 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
     }
 
     return (
-        <div className="sidebarSection">
-            <LayerSearch searchResultVisibility={searchResultVisibility} setSearchResultVisibility={setSearchResultVisibility} />
-            <div onClick={() => setSearchResultVisibility(false)}>
+        <div className="sidebarSection" onClick={() => setSearchResultVisibility(false)}>
+            <LayerSearch searchResultVisibility={searchResultVisibility} 
+                setSearchResultVisibility={setSearchResultVisibility} onSelect={onOptionSelect} />
+            <div>
                 <p className='mapCategoriesText' >Map Categories</p>
                 <div className='categoryContainer'>
                     <div className='category'>
@@ -136,7 +137,7 @@ function Sidebar({onOptionSelect, selectedLayers, loadingLayer}) {
                         </div>
                         { visibleOption === 'other' && 
                             <CategoryOptions name="Others"
-                                options={['Land cover', 'Population', 'Altitude']} className="categoryOptions" 
+                                options={['LandCover', 'Population', 'Altitude']} className="categoryOptions" 
                                 onOptionSelect={onOptionSelect} selectedLayers={selectedLayers} loadingLayer={loadingLayer} />
                         }
                     </div>

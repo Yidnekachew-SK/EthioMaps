@@ -27,7 +27,19 @@ async function getMatchingLayers(req, res) {
     }
 }
 
+async function getAllLayers(req, res) {
+    try {
+        const data = await mapService.getAllOptions();
+
+        return res.status(200).json({data});
+    } catch (error) {
+        console.error("Layers retrieval error:", error);
+        return res.status(500).json({ message: error.message });
+    }
+}
+
 module.exports = {
     getMapData,
-    getMatchingLayers
+    getMatchingLayers,
+    getAllLayers
 }

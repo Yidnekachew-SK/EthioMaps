@@ -11,9 +11,15 @@ function Header({display, setDisplay}) {
 
             <div className='headerNavigation'>
                 <div className='headerOptions'>
-                    <p onClick={() => setDisplay('Map')}>Explore Map</p>
-                    <p onClick={() => setDisplay('Collection')}>Collections</p>
-                    <p onClick={() => setDisplay('About')}>About the atlas</p>
+                    <p onClick={() => setDisplay('Map')} className={display === 'Map' ? 'active' : undefined} >
+                        Explore Map
+                    </p>
+                    <p onClick={() => setDisplay('Collection')} className={display === 'Collection' ? 'active' : ''} >
+                        Collections
+                    </p>
+                    <p onClick={() => setDisplay('About')} className={display === 'About' ? 'active' : ''} >
+                        About the atlas
+                    </p>
                 </div>
                 <Link to="/" className="loginLink" >Login</Link>
             </div>
