@@ -49,7 +49,7 @@ function Dashboard() {
                         <div className="displaySection">
                             {option === "upload" && 
                                 <div className="uploadSection">
-                                    <X onClick={() => handleClick('raster')}/>
+                                    <X onClick={() => handleClick('raster')} className="closeIcon"/>
                                     <UploadFile />
                                 </div>    
                             }

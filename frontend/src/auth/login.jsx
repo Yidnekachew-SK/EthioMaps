@@ -7,10 +7,12 @@ function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState(["", ""]);
+    const [isLogging, setIsLogging] = useState(false);
     const navigate = useNavigate();
 
     const handleLogin = async function(e) {
         e.preventDefault();
+        setIsLogging(true);
 
         try {
             const response = await fetch("http://localhost:3000/login", {
@@ -31,6 +33,8 @@ function Login() {
             navigate("/dashboard");
         } catch (err) {
             console.error(err);
+        } finally {
+            setIsLogging(false);
         }
     }
     return(
@@ -52,7 +56,9 @@ function Login() {
                             value={password} onChange={(e) => setPassword(e.target.value)} required/>
                         {errors[1] && <p className="error">{errors[1]}</p>}
                     </div>
-                    <button type="submit">Login</button>
+                    <button type="submit" disabled={isLogging}>
+                        {isLogging ? 'Logging in...' : 'Login'}
+                    </button>
                 </form>
             </div>
         </>

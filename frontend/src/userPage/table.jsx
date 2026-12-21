@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import Button from "../components/button";
 import UploadFile from "./upload";
+import {X} from 'lucide-react';
 import '../styles/tableStyles.css';
 
 const HandleDelete = async (id, fileType, onSuccess) => {
@@ -118,14 +119,17 @@ export function RasterDataTable() {
             )}
 
             {showUpdateForm && selectedFile && (
-                <UploadFile
-                    isUpdate={true}
-                    fileId={selectedFile.id}
-                    initialFileName={selectedFile.name}
-                    fileType={selectedFile.type}
-                    onClose={() => setShowUpdateForm(false)}
-                    onSuccess={() => setRefresh(prev => !prev)}
-                />
+                <div className="uploadSection">
+                    <X onClick={() => setShowUpdateForm(false)} className="closeIcon" />
+                    <UploadFile
+                        isUpdate={true}
+                        fileId={selectedFile.id}
+                        initialFileName={selectedFile.name}
+                        fileType={selectedFile.type}
+                        onClose={() => setShowUpdateForm(false)}
+                        onSuccess={() => setRefresh(prev => !prev)}
+                    />
+                </div>
             )}
         </>
     )
@@ -201,7 +205,7 @@ export function VectorDataTable() {
                                     <td><Button key={data.id} type={'button'} name={'Update'} 
                                         className={'updateButton'}
                                         onClick={() => {
-                                            setSelectedFile({ id: data.id, type: "json" });
+                                            setSelectedFile({ id: data.id, name: data.name, type: "json" });
                                             setShowUpdateForm(true);
                                         }}
                                     /></td>
@@ -216,13 +220,17 @@ export function VectorDataTable() {
                 </div>
             )}
             {showUpdateForm && selectedFile && (
-                <UploadFile
-                    isUpdate={true}
-                    fileId={selectedFile.id}
-                    fileType={selectedFile.type}
-                    onClose={() => setShowUpdateForm(false)}
-                    onSuccess={() => setRefresh(prev => !prev)}
-                />
+                <div className="uploadSection">
+                    <X onClick={() => setShowUpdateForm(false)} className="closeIcon" />
+                    <UploadFile
+                        isUpdate={true}
+                        fileId={selectedFile.id}
+                        initialFileName={selectedFile.name}
+                        fileType={selectedFile.type}
+                        onClose={() => setShowUpdateForm(false)}
+                        onSuccess={() => setRefresh(prev => !prev)}
+                    />
+                </div>
             )}
         </>
     )

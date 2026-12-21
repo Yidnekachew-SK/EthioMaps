@@ -47,11 +47,9 @@ fileRouter.put("/tiff/:id",
     updateController.updateTiffFile
 );
 
-fileRouter.put('json/:id', (req, res) => {
-    res.status(400).json({
-        success: false,
-        message: "GeoJSON update is not implemented yet"
-    });
-})
+fileRouter.put('/json/:id', 
+    geoJSONUpload.single("file"),
+    updateController.updateGeoJson
+);
 
 module.exports = fileRouter;

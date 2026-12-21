@@ -1,6 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const fileService = require('../services/fileService');
+const { updateGeoJsonDynamic } = require("../services/geoJsonUpdateService");
 
 const UPLOADS_DIR = path.resolve(process.cwd(), "uploads/temp");
 
@@ -74,6 +75,38 @@ async function updateTiffFile(req, res) {
     }
 }
 
+async function updateGeoJson(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ message: "Invalid GeoJSON file ID." });
+        }
+
+        const geoJsonFile = await fileService.getJsonFileById(id);
+
+        if (!geoJsonFile) {
+            return res.status(404).json({ message: "GeoJSON file not found." });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({ message: "Please upload a GeoJSON file." });
+        }
+
+        const geojson = JSON.parse(req.file.buffer.toString("utf8"));
+        const tableName = geoJsonFile.tableName;
+        const result = await updateGeoJsonDynamic( tableName, geojson);
+
+        return res.status(200).json({ message: "GeoJSON updated successfully.", ...result });
+
+    } catch (error) {
+        console.error("GeoJSON update error:", error);
+
+        return res.status(400).json({ message: error.message });
+    }
+}
+
 module.exports = {
-    updateTiffFile
+    updateTiffFile,
+    updateGeoJson
 }
