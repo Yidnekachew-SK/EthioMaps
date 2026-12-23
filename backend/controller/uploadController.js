@@ -3,6 +3,10 @@ const fileService = require('../services/fileService');
 const geoJSONService = require("../services/geoJsonService");
 
 const processGeoJSON = async (req, res) => {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
     try {
         const file = req.file;
         const fileName = req.body.fileName;
@@ -55,6 +59,10 @@ const processGeoJSON = async (req, res) => {
 
 
 uploadFile = async (req, res) => {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+    
     try {
         const file = req.file;
 

@@ -9,6 +9,10 @@ async function updateTiffFile(req, res) {
     let newFilePath;
     let databaseUpdated = false;
 
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
     try {
         const id = Number(req.params.id);
 
@@ -76,6 +80,10 @@ async function updateTiffFile(req, res) {
 }
 
 async function updateGeoJson(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+    
     try {
         const id = Number(req.params.id);
 

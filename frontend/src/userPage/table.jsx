@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
+import { useNavigate , useOutletContext } from "react-router";
 import Button from "../components/button";
 import UploadFile from "./upload";
 import {X} from 'lucide-react';
 import '../styles/tableStyles.css';
 
-const HandleDelete = async (id, fileType, onSuccess) => {
+const HandleDelete = async (id, fileType, onSuccess, { token, setToken, setUser, api, navigate }) => {
     const confirmed = window.confirm(`Are you sure you want to delete this file?`);
 
     if (!confirmed) return;
@@ -14,9 +15,18 @@ const HandleDelete = async (id, fileType, onSuccess) => {
 
         const response = await fetch(`http://localhost:3000/files/${endpoint}/${id}`,
             {
-                method: "DELETE"
+                method: "DELETE",
+                headers: {Authorization: `Bearer ${token}`}
             }
         );
+
+        if (response.status === 401) {
+            localStorage.removeItem("token");
+            setToken(null);
+            setUser(null);
+            navigate("/login", { replace: true });
+            return;
+        }
 
         const data = await response.json();
 
@@ -38,14 +48,28 @@ export function RasterDataTable() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(false);
-
     const [showUpdateForm, setShowUpdateForm] = useState(false);
     const [selectedFile, setSelectedFile] = useState(null);
 
+    const {setUser, token, setToken, isLoggedIn, api} = useOutletContext();
+    const navigate = useNavigate();
+
     useEffect(() => {
+        if (!token) return;
+
         const fetchTiffFiles = async () => {
             try {
-                const response = await fetch("http://localhost:3000/files/tiff");
+                const response = await fetch(`${api}/files/tiff`, {
+                    headers: {Authorization: `Bearer ${token}`}
+                });
+
+                if (response.status === 401) {
+                    localStorage.removeItem("token");
+                    setToken(null);
+                    setUser(null);
+                    navigate("/login", { replace: true });
+                    return;
+                }
 
                 if (!response.ok) {
                     throw new Error("Failed to fetch TIFF files Info");
@@ -62,7 +86,7 @@ export function RasterDataTable() {
         };
 
         fetchTiffFiles();
-    }, [refresh]);
+    }, [refresh, token]);
 
     if (loading) { return <p>Loading GeoTIFF files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
@@ -109,7 +133,10 @@ export function RasterDataTable() {
                                     /></td>
                                     <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
-                                        onClick={() => HandleDelete(data.id, "tiff", () => setRefresh(prev => !prev))}/>
+                                        onClick={() => HandleDelete(data.id, "tiff", 
+                                                        () => setRefresh(prev => !prev),
+                                                        { token, setToken, setUser, api, navigate })
+                                                }/>
                                     </td>
                                 </tr>
                             ))}
@@ -140,14 +167,28 @@ export function VectorDataTable() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(false);
-
     const [showUpdateForm, setShowUpdateForm] = useState(false);
     const [selectedFile, setSelectedFile] = useState(null);
 
+    const {setUser, token, setToken, isLoggedIn, api} = useOutletContext();
+    const navigate = useNavigate();
+
     useEffect(() => {
+        if (!token) return;
+
         const fetchJsonFiles = async () => {
             try {
-                const response = await fetch("http://localhost:3000/files/json");
+                const response = await fetch(`${api}/files/json`, {
+                    headers: {Authorization: `Bearer ${token}`}
+                });
+
+                if (response.status === 401) {
+                    localStorage.removeItem("token");
+                    setToken(null);
+                    setUser(null);
+                    navigate("/login", { replace: true });
+                    return;
+                }
 
                 if (!response.ok) {
                     throw new Error("Failed to fetch JSON files Info");
@@ -164,7 +205,7 @@ export function VectorDataTable() {
         };
 
         fetchJsonFiles();
-    }, [refresh]);
+    }, [refresh, token]);
 
     if (loading) { return <p>Loading GeoJSON files information...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
@@ -211,7 +252,10 @@ export function VectorDataTable() {
                                     /></td>
                                     <td><Button key={data.id} type={'button'} name={'Delete'} 
                                         className={'deleteButton'} 
-                                        onClick={() => HandleDelete(data.id, "json", () => setRefresh(prev => !prev))}/>
+                                        onClick={() => HandleDelete(data.id, "json", 
+                                                        () => setRefresh(prev => !prev),
+                                                        { token, setToken, setUser, api, navigate })
+                                                }/>
                                     </td>
                                 </tr>
                             ))}

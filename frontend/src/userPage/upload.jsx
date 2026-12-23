@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate, useOutletContext } from "react-router";
 import '../styles/upload.css';
 
 function UploadFile({ isUpdate = false, fileId = null, initialFileName = "", fileType = null, onClose, onSuccess}) {
@@ -7,8 +8,16 @@ function UploadFile({ isUpdate = false, fileId = null, initialFileName = "", fil
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
+    const {setUser, token, setToken, isLoggedIn, api} = useOutletContext();
+    const navigate = useNavigate();
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!isLoggedIn || !token) {
+            navigate("/login", { replace: true });
+            return;
+        }
 
         if ((!isUpdate && !fileName.trim()) || !file) {
             setMessage("Please enter a file name and select a file.");
@@ -28,20 +37,29 @@ function UploadFile({ isUpdate = false, fileId = null, initialFileName = "", fil
             let method;
 
             if (isUpdate) {
-                url = `http://localhost:3000/files/${fileType}/${fileId}`;
+                url = `${api}/files/${fileType}/${fileId}`;
                 method = "PUT";
             } else {
-                url = "http://localhost:3000/files/upload";
+                url = `${api}/files/upload`;
                 method = "POST";
             }
 
             const response = await fetch(url, {
                 method: method,
                 headers: {
+                    Authorization: `Bearer ${token}`,
                     "file-name": file.name
                 },
                 body: formData
             });
+
+            if (response.status === 401) {
+                localStorage.removeItem("token");
+                setToken(null);
+                setUser(null);
+                navigate("/login", { replace: true });
+                return;
+            }
 
             const data = await response.json();
 

@@ -1,7 +1,17 @@
 import { Link } from "react-router";
 import { Map } from 'lucide-react';
+import { useNavigate, useOutletContext } from "react-router";
 
 function Header({display, setDisplay}) {
+    const {setUser, isLoggedIn} = useOutletContext();
+    const navigate = useNavigate();
+
+    const HandleLogout = () => {
+        localStorage.removeItem("token");
+        setUser(null);
+        navigate("/");
+    }
+
     return (
         <div className="headerSection">
             <div className="pageTitle">
@@ -21,7 +31,10 @@ function Header({display, setDisplay}) {
                         About the atlas
                     </p>
                 </div>
-                <Link to="/" className="loginLink" >Login</Link>
+                { !isLoggedIn ?
+                    <Link to="/login" className="mapPageLink" >Login</Link> :
+                    <Link to="/" onClick={HandleLogout} className="mapPageLink">Logout</Link>
+                }
             </div>
         </div>
     )

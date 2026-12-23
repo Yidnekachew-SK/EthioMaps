@@ -99,6 +99,26 @@
     gap: 10px;
 }
 
+.dashboardDisplayLinks {
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.goToMapLink {
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.uploadButton {
+    padding: 7px 10px;
+    font-size: 17px;
+    border-radius: 4px;
+    box-shadow: 2px 4px 2px rgb(206, 201, 201);
+    cursor: pointer;
+}
+
 .displaySection {
     width: 100%;
     height: 100%;
@@ -117,15 +137,6 @@
 }
 
 .closeIcon {
-    cursor: pointer;
-}
-
-.uploadButton {
-    align-self: flex-end;
-    padding: 7px 10px;
-    font-size: 17px;
-    border-radius: 4px;
-    box-shadow: 2px 4px 2px rgb(206, 201, 201);
     cursor: pointer;
 }
 

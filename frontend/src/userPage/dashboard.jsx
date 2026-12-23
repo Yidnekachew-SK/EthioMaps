@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useState, useEffect } from "react";
+import { useNavigate, useOutletContext, Link } from "react-router";
 import UploadFile from "./upload";
 import { RasterDataTable, VectorDataTable } from "./table";
 import {X} from 'lucide-react';
@@ -9,12 +9,23 @@ function Dashboard() {
     const [option, setOption] = useState("raster");
     const navigate = useNavigate();
 
+    const {user, setUser, token, isLoggedIn} = useOutletContext();
+
+    useEffect(() => {
+
+        if (!token && !isLoggedIn) {
+            navigate("/login", { replace: true });
+        }
+    }, [token, isLoggedIn, user]);
+
     const handleClick = (data) => {
         setOption(data);
     };
 
     const handleLogout = () => {
-        navigate("/");
+        localStorage.removeItem("token");
+        setUser(null);
+        navigate("/login");
     }
 
     return (
@@ -43,9 +54,13 @@ function Dashboard() {
                         </h3>
                     </div>
                     <div className="display">
-                        <button type="button" className="uploadButton" 
-                            onClick={() => handleClick('upload')}
-                            disabled={option === "upload"}>Upload</button>
+                        <div className="dashboardDisplayLinks">
+                            <Link to="/" className="goToMapLink" >Go to Map</Link>
+                            <button type="button" className="uploadButton" 
+                                onClick={() => handleClick('upload')}
+                                disabled={option === "upload"}>Upload</button>
+                        </div>
+                        
                         <div className="displaySection">
                             {option === "upload" && 
                                 <div className="uploadSection">

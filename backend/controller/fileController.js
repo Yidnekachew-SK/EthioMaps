@@ -5,11 +5,19 @@ const fs = require("fs/promises");
 const path = require("path");
 
 async function getAllTiffFileInfo(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
     const info = await fileService.getAllTiffFilesInfo();
     res.json(info);
 }
 
 async function getAllJsonFileInfo(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
     const info = await fileService.getAllJsonFilesInfo();
     res.json(info);
 }
@@ -17,6 +25,10 @@ async function getAllJsonFileInfo(req, res) {
 const uploadFolder = path.resolve(process.cwd(), "uploads/temp");
 
 async function deleteTiffFile(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
     try {
         const id = Number(req.params.id);
 
@@ -59,6 +71,10 @@ async function deleteTiffFile(req, res) {
 }
 
 async function deleteJsonFile(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+    
     try {
         const id = Number(req.params.id);
 

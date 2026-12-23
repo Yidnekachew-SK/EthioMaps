@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import '../styles/authStyles.css';
 import Nav from '../components/nav';
 
@@ -9,6 +9,8 @@ function Login() {
     const [errors, setErrors] = useState(["", ""]);
     const [isLogging, setIsLogging] = useState(false);
     const navigate = useNavigate();
+
+    const {setToken, api} = useOutletContext();
 
     const handleLogin = async function(e) {
         e.preventDefault();
@@ -29,6 +31,7 @@ function Login() {
             }
 
             localStorage.setItem("token", data.token);
+            setToken(data.token);
 
             navigate("/dashboard");
         } catch (err) {

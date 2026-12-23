@@ -5,6 +5,7 @@ const upload = require("../middleware/geoTiffUpload");
 const geoJSONUpload = require("../middleware/geoJsonUpload");
 const fileController = require('../controller/fileController');
 const updateController = require("../controller/updateController");
+const passport_jwt = require('../middleware/passport-jwt');
 
 const fileRouter = Router();
 
@@ -32,22 +33,22 @@ const routeFile = (req, res, next) => {
     });
 };
 
-fileRouter.post("/upload", routeFile);
+fileRouter.post("/upload", passport_jwt.authenticate("jwt", { session: false }), routeFile);
 
-fileRouter.get('/tiff', fileController.getAllTiffFileInfo);
+fileRouter.get('/tiff', passport_jwt.authenticate("jwt", { session: false }), fileController.getAllTiffFileInfo);
 
-fileRouter.get('/json', fileController.getAllJsonFileInfo);
+fileRouter.get('/json', passport_jwt.authenticate("jwt", { session: false }), fileController.getAllJsonFileInfo);
 
-fileRouter.delete('/json/:id', fileController.deleteJsonFile);
+fileRouter.delete('/json/:id', passport_jwt.authenticate("jwt", { session: false }), fileController.deleteJsonFile);
 
-fileRouter.delete('/tiff/:id', fileController.deleteTiffFile);
+fileRouter.delete('/tiff/:id', passport_jwt.authenticate("jwt", { session: false }), fileController.deleteTiffFile);
 
-fileRouter.put("/tiff/:id",
+fileRouter.put("/tiff/:id", passport_jwt.authenticate("jwt", { session: false }),
     upload.single("file"),
     updateController.updateTiffFile
 );
 
-fileRouter.put('/json/:id', 
+fileRouter.put('/json/:id', passport_jwt.authenticate("jwt", { session: false }),
     geoJSONUpload.single("file"),
     updateController.updateGeoJson
 );
