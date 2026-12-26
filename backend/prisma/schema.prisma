@@ -6,6 +6,19 @@ datasource db {
   provider = "postgresql"
 }
 
+enum ActivityAction {
+  USER_LOGIN
+  USER_CREATED
+  PASSWORD_RESET
+  FILE_UPLOADED
+  FILE_UPDATED
+}
+
+enum EntityType {
+  USER
+  GEOTIFF_FILE
+  GEOJSON_FILE
+}
 
 model Users {
   id Int @id @default(autoincrement())
@@ -13,6 +26,8 @@ model Users {
   username String @unique
   password String
   role String @default("user")
+  actionsPerformed ActivityLog[] @relation("ActorLogs")
+  userLogs ActivityLog[] @relation("TargetUserLogs")
 }
 
 model GeoTiffFiles {
@@ -33,4 +48,20 @@ model GeoJsonFiles {
   tableName String @unique
   fileSizeInKb Decimal
   createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id Int @id @default(autoincrement())
+  action ActivityAction
+  actorId Int?
+  actor Users? @relation("ActorLogs", fields: [actorId], references: [id], onDelete: SetNull)
+  targetUserId Int?
+  targetUser Users? @relation("TargetUserLogs", fields: [targetUserId], references: [id], onDelete: SetNull)
+  entityType EntityType
+  entityId Int
+  createdAt DateTime @default(now())
+
+  @@index([actorId])
+  @@index([targetUserId])
+  @@index([entityType, entityId])
 }

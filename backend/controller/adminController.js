@@ -1,0 +1,89 @@
+const { body, validationResult, matchedData } = require('express-validator');
+const bcrypt = require("bcryptjs");
+const adminService = require('../services/adminService');
+
+const ALLOWED_ROLES = ['superadmin', 'gis admin', 'user'];
+const validateCreatedUser = [
+    body('fullname').trim()
+        .isAlpha('en-US', { ignore: ' ' }).withMessage('Name should only be letters'),
+    body('username').trim()
+        .isAlphanumeric().withMessage('Username should only be letters and numbers'),
+    body('password').trim()
+        .matches(/^[a-zA-Z0-9_@,!#\-]+$/).withMessage('Invalid character used')
+        .isLength({min: 8}).withMessage('Password must be atleast 8 characters long'),
+    body('role')
+        .toLowerCase()
+        .isIn(ALLOWED_ROLES).withMessage(`Role must be one of: ${ALLOWED_ROLES.join(', ')}`),
+]
+
+const createUser = [
+    validateCreatedUser,
+    async (req, res) => {
+        const error = validationResult(req);
+        if(!error.isEmpty()) {
+            return res.status(400).json({errors: error.array()})
+        }
+
+        try {
+            const { fullname, username, password, role } = matchedData(req);
+            const hashedPassword = await bcrypt.hash(password, 10);
+
+            await adminService.createUser(fullname, username, hashedPassword, role);
+
+            return res.status(201).json({ message: 'User created successfully.' });
+        } catch (err) {
+            if (err.code === 'P2002') {
+                return res.status(409).json({ message: 'Username is already taken' });
+            }
+            console.error(err);
+        }
+    }
+]
+
+async function getCreatedUsers(req, res) {
+    const adminId = req.user.id;
+
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    const createdUsers = await adminService.getCreatedUsers(adminId);
+
+    if (createdUsers.length === 0) {
+        return res.json([]);
+    }
+
+    const data = createdUsers.map((user) => ({
+        ...user.targetUser,
+        id: user.id,
+        createdAt: user.createdAt,
+    }));
+
+    return res.json(data);
+}
+
+async function getActivityLogs(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    const data = await adminService.getActivitLogs();
+
+    return res.json(data);
+}
+
+async function updateUserRole(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    await adminService.UpdateUserRole(req.params.id, 'user');
+    return res.json({ message: "User role updated successfully." });
+}
+
+module.exports = {
+    createUser,
+    getCreatedUsers,
+    getActivityLogs,
+    updateUserRole
+}

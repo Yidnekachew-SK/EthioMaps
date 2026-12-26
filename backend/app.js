@@ -8,6 +8,7 @@ const path = require("path");
 const authRouter = require('./routes/authRoutes');
 const fileRouter = require("./routes/fileRoutes");
 const mapRouter = require("./routes/mapRoutes");
+const adminRouter = require("./routes/adminRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use("/", authRouter);
 app.use("/files", fileRouter);
 app.use("/map", mapRouter);
+app.use("/admin", adminRouter)
 
 app.listen(PORT, (error) => {
     if (error) {
