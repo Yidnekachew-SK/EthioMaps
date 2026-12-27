@@ -32,10 +32,10 @@ const createUser = [
 
             return res.status(201).json({ message: 'User created successfully.' });
         } catch (err) {
+            console.error(err);
             if (err.code === 'P2002') {
                 return res.status(409).json({ message: 'Username is already taken' });
             }
-            console.error(err);
         }
     }
 ]
@@ -77,13 +77,36 @@ async function updateUserRole(req, res) {
         return res.status(403).json({ error: "Forbidden" });
     }
 
-    await adminService.UpdateUserRole(req.params.id, 'user');
+    await adminService.updateUserRole(req.params.id, 'user');
     return res.json({ message: "User role updated successfully." });
+}
+
+async function getCount(req, res) {
+    if (req.user.role != 'Admin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    try {
+        if (req.params.type === 'users') {
+            let count = await adminService.countCreatedUsers();
+            return res.json({ count });
+        } else if (req.params.type === 'login') {
+            let count = await adminService.countLoggedUsers();
+            return res.json({ count });
+        } else if (req.params.type === 'active') {
+            let count = await adminService.countActiveUsers();
+            return res.json({ count });
+        }
+    } catch (error) {
+        console.error(err);
+        return res.json({message: error})
+    }
 }
 
 module.exports = {
     createUser,
     getCreatedUsers,
     getActivityLogs,
-    updateUserRole
+    updateUserRole,
+    getCount
 }

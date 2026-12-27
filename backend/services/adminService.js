@@ -47,17 +47,62 @@ async function createUser(name, username, password, role) {
     });
 }
 
-async function UpdateUserRole(id, newRole) {
+async function updateUserRole(id, newRole) {
     return await prisma.users.update({
         where: { id },
         data: { role: newRole }
     });
 }
 
+async function countCreatedUsers() {
+    return await prisma.activityLog.count({
+        where: { action: USER_CREATED }
+    })
+}
+
+async function countLoggedUsers() {
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+
+    return await prisma.users.count({
+        where: {
+            actionsPerformed: {
+                some: {
+                    action: 'USER_LOGIN',
+                    createdAt: {
+                        gte: startOfToday,
+                    },
+                },
+            },
+        },
+    })
+}
+
+async function countActiveUsers() {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    thirtyDaysAgo.setHours(0, 0, 0, 0);
+
+    return await prisma.users.count({
+       where: {
+            actionsPerformed: {
+                some: {
+                    action: 'USER_LOGIN',
+                    createdAt: {
+                        gte: thirtyDaysAgo,
+                    },
+                },
+            },
+        },
+    })
+}
+
 module.exports = {
     getCreatedUsers,
-    getUserDeatils,
     getActivitLogs,
     createUser,
-    UpdateUserRole
+    updateUserRole,
+    countCreatedUsers,
+    countLoggedUsers,
+    countActiveUsers
 }
