@@ -1,7 +1,7 @@
 const { prisma } = require('../lib/prisma');
 
 async function storeTiffFileInfo(file, fileName, filePath) {
-    await prisma.geoTiffFiles.create({
+    return await prisma.geoTiffFiles.create({
         data: {
             name: fileName,
             originalName: file.originalname,
@@ -12,7 +12,7 @@ async function storeTiffFileInfo(file, fileName, filePath) {
 }
 
 async function storeGeoJSONFileInfo(file, fileName, tableName) {
-    await prisma.geoJsonFiles.create({
+    return await prisma.geoJsonFiles.create({
         data: {
             name: fileName,
             originalName: file.originalname,

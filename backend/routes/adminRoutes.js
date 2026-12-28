@@ -1,18 +1,19 @@
 const { Router } = require("express");
 const adminController = require('../controller/adminController');
+const passport_jwt = require('../middleware/passport-jwt');
 
 const adminRouter = Router();
 
 //adminRouter.get('/', );
 
-adminRouter.post('/user', adminController.createUser);
+adminRouter.post('/user', passport_jwt.authenticate("jwt", { session: false }), adminController.createUser);
 
-adminRouter.get('/user', adminController.getCreatedUsers);
+adminRouter.get('/user', passport_jwt.authenticate("jwt", { session: false }), adminController.getCreatedUsers);
 
-adminRouter.get('/logs', adminController.getActivityLogs);
+adminRouter.get('/logs', passport_jwt.authenticate("jwt", { session: false }), adminController.getActivityLogs);
 
-adminRouter.put('/role/:id', adminController.updateUserRole);
+adminRouter.put('/role/:id', passport_jwt.authenticate("jwt", { session: false }), adminController.revokeUserRole);
 
-adminRouter.get('/count/:type', adminController.getCount)
+adminRouter.get('/count/:type', passport_jwt.authenticate("jwt", { session: false }), adminController.getCount)
 
 module.exports = adminRouter

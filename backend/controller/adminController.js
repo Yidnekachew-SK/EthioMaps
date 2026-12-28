@@ -9,7 +9,7 @@ const validateCreatedUser = [
     body('username').trim()
         .isAlphanumeric().withMessage('Username should only be letters and numbers'),
     body('password').trim()
-        .matches(/^[a-zA-Z0-9_@,!#\-]+$/).withMessage('Invalid character used')
+        .matches(/^[a-zA-Z0-9_@,!#\-]+$/).withMessage('Invalid character used.')
         .isLength({min: 8}).withMessage('Password must be atleast 8 characters long'),
     body('role')
         .toLowerCase()
@@ -21,14 +21,16 @@ const createUser = [
     async (req, res) => {
         const error = validationResult(req);
         if(!error.isEmpty()) {
-            return res.status(400).json({errors: error.array()})
+            return res.status(400).json({errors: error.mapped()})
         }
+
+        const id = req.user.id;
 
         try {
             const { fullname, username, password, role } = matchedData(req);
             const hashedPassword = await bcrypt.hash(password, 10);
 
-            await adminService.createUser(fullname, username, hashedPassword, role);
+            await adminService.createUser(fullname, username, hashedPassword, role, id);
 
             return res.status(201).json({ message: 'User created successfully.' });
         } catch (err) {
@@ -72,13 +74,13 @@ async function getActivityLogs(req, res) {
     return res.json(data);
 }
 
-async function updateUserRole(req, res) {
+async function revokeUserRole(req, res) {
     if (req.user.role != 'Admin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
-    await adminService.updateUserRole(req.params.id, 'user');
-    return res.json({ message: "User role updated successfully." });
+    await adminService.updateUserRole(req.params.id, 'revoked', req.user.id);
+    return res.json({ message: "User role revoked successfully." });
 }
 
 async function getCount(req, res) {
@@ -107,6 +109,6 @@ module.exports = {
     createUser,
     getCreatedUsers,
     getActivityLogs,
-    updateUserRole,
+    revokeUserRole,
     getCount
 }

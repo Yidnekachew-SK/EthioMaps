@@ -36,22 +36,48 @@ async function getActivitLogs() {
     })
 }
 
-async function createUser(name, username, password, role) {
-    return await prisma.users.create({
-        data: {
-            name,
-            username,
-            password,
-            role
-        }
+async function createUser(name, username, password, role, actorId) {
+    return await prisma.$transaction(async (tx) => {
+        const newUser = await tx.users.create({
+            data: {
+                name,
+                username,
+                password,
+                role,
+            },
+        });
+
+        await tx.activityLog.create({
+            data: {
+                action: 'USER_CREATED',
+                actorId: actorId,
+                targetUserId: newUser.id,
+                entityType: 'USERS',
+                entityId: newUser.id,
+            },
+        });
+
+        return newUser;
     });
 }
 
-async function updateUserRole(id, newRole) {
-    return await prisma.users.update({
-        where: { id },
-        data: { role: newRole }
-    });
+async function updateUserRole(id, newRole, actorId) {
+    return await prisma.$transaction(async (tx) => {
+        await tx.users.update({
+            where: { id },
+            data: { role: newRole }
+        });
+
+        await tx.activityLog.create({
+            data: {
+                action: 'ACCESS_REVOKED',
+                actorId: actorId,
+                targetUserId: id,
+                entityType: 'USERS',
+                entityId: id,
+            },
+        });
+    })
 }
 
 async function countCreatedUsers() {
@@ -97,6 +123,12 @@ async function countActiveUsers() {
     })
 }
 
+async function logActivity(data) {
+    await prisma.activityLog.create({
+        data: { data }
+    })
+}
+
 module.exports = {
     getCreatedUsers,
     getActivitLogs,
@@ -104,5 +136,6 @@ module.exports = {
     updateUserRole,
     countCreatedUsers,
     countLoggedUsers,
-    countActiveUsers
+    countActiveUsers,
+    logActivity
 }

@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const { body, validationResult, matchedData } = require('express-validator');
 const bcrypt = require("bcryptjs");
 const authService = require('../services/authService');
+const adminService = require('../services/adminService');
 
 async function login(req, res, next, user) {
     try {
@@ -10,6 +11,16 @@ async function login(req, res, next, user) {
         process.env.SECRET,
         { expiresIn: "1h" }
         );
+
+        try {
+            await adminService.logActivity({
+                action: 'USER_LOGIN',
+                actorId: user.id,
+            });
+        } catch (logErr) {
+            console.error('Failed to record login activity:', logErr);
+        }
+
         res.json({ token, user: {
             id: user.id,
             username: user.username,

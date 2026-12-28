@@ -1,8 +1,10 @@
 const { prisma } = require('../lib/prisma');
 const fileService = require('../services/fileService');
 const geoJSONService = require("../services/geoJsonService");
+const adminService = require('../services/adminService');
 const fs = require("fs/promises");
 const path = require("path");
+const { EntityType } = require('@prisma/client');
 
 async function getAllTiffFileInfo(req, res) {
     if (req.user.role != 'Admin') {
@@ -61,6 +63,17 @@ async function deleteTiffFile(req, res) {
 
         await fileService.deleteTiffFileInfo(id);
 
+        try {
+            await adminService.logActivity({
+                action: 'FILE_DELETED',
+                actorId: req.user.id,
+                entityType: 'GEOTIFF_FILES',
+                entityId: id
+            })
+        } catch (logErr) {
+            console.error('Failed to log GEOTIFF file deletion activity:', logErr)
+        }
+
         return res.status(200).json({ message: "TIFF file file deleted successfully" });
 
     } catch (error) {
@@ -91,6 +104,17 @@ async function deleteJsonFile(req, res) {
         await geoJSONService.deleteGeoJsonTable(data.tableName);
 
         await fileService.deleteJsonFileInfo(id);
+
+        try {
+            await adminService.logActivity({
+                action: 'FILE_DELETED',
+                actorId: req.user.id,
+                entityType: 'GEOJSON_FILES',
+                entityId: id
+            })
+        } catch (logErr) {
+            console.error('Failed to log GEOJSON FILE deletion activity:', logErr)
+        }
 
         return res.status(200).json({ message: "GeoJSON file deleted successfully" });
 

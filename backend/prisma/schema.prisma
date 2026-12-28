@@ -12,12 +12,15 @@ enum ActivityAction {
   PASSWORD_RESET
   FILE_UPLOADED
   FILE_UPDATED
+  FILE_DELETED
+  ACCESS_REVOKED
+  ROLE_CHANGE
 }
 
 enum EntityType {
-  USER
-  GEOTIFF_FILE
-  GEOJSON_FILE
+  USERS
+  GEOTIFF_FILES
+  GEOJSON_FILES
 }
 
 model Users {
@@ -57,8 +60,8 @@ model ActivityLog {
   actor Users? @relation("ActorLogs", fields: [actorId], references: [id], onDelete: SetNull)
   targetUserId Int?
   targetUser Users? @relation("TargetUserLogs", fields: [targetUserId], references: [id], onDelete: SetNull)
-  entityType EntityType
-  entityId Int
+  entityType EntityType?
+  entityId Int?
   createdAt DateTime @default(now())
 
   @@index([actorId])

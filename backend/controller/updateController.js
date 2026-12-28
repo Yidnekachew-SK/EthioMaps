@@ -66,6 +66,17 @@ async function updateTiffFile(req, res) {
             }
         }
 
+        try {
+            await adminService.logActivity({
+                action: 'FILE_UPDATED',
+                actorId: req.user.id,
+                entityType: 'GEOTIFF_FILES',
+                entityId: id
+            })
+        } catch (logErr) {
+            console.error('Failed to log file update activity:', logErr)
+        }
+
         return res.status(200).json({ success: true, message: "TIFF file updated successfully" });
 
     } catch (error) {
@@ -104,6 +115,17 @@ async function updateGeoJson(req, res) {
         const geojson = JSON.parse(req.file.buffer.toString("utf8"));
         const tableName = geoJsonFile.tableName;
         const result = await updateGeoJsonDynamic( tableName, geojson);
+
+        try {
+            await adminService.logActivity({
+                action: 'FILE_DELETED',
+                actorId: req.user.id,
+                entityType: 'GEOJSON_FILES',
+                entityId: id
+            })
+        } catch (logErr) {
+            console.error('Failed to log file update activity:', logErr)
+        }
 
         return res.status(200).json({ message: "GeoJSON updated successfully.", ...result });
 

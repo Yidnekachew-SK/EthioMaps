@@ -1,6 +1,7 @@
 const path = require("path");
 const fileService = require('../services/fileService');
 const geoJSONService = require("../services/geoJsonService");
+const adminService = require('../services/adminService');
 
 const processGeoJSON = async (req, res) => {
     if (req.user.role != 'Admin') {
@@ -34,11 +35,22 @@ const processGeoJSON = async (req, res) => {
             geojsonData
         );
 
-        await fileService.storeGeoJSONFileInfo(
+        const data = await fileService.storeGeoJSONFileInfo(
             file,
             fileName,
             result.tableName
         );
+
+        try {
+            await adminService.logActivity({
+                action: 'FILE_UPLOADED',
+                actorId: req.user.id,
+                entityType: 'GEOJSON_FILES',
+                entityId: data.id
+            })
+        } catch (logErr) {
+            console.error('Failed to log file upload activity:', logErr)
+        }
 
         return res.status(200).json({
             success: true,
@@ -77,7 +89,18 @@ uploadFile = async (req, res) => {
         const relativePath = path.relative(process.cwd(),file.path);
 
         if ([".tif", ".tiff"].includes(extension)) {
-            await fileService.storeTiffFileInfo(file, req.body.fileName, relativePath);
+            const data = await fileService.storeTiffFileInfo(file, req.body.fileName, relativePath);
+
+            try {
+                await adminService.logActivity({
+                    action: 'FILE_UPLOADED',
+                    actorId: req.user.id,
+                    entityType: 'GEOTIFF_FILES',
+                    entityId: data.id
+                })
+            } catch (logErr) {
+                console.error('Failed to log file upload activity:', logErr)
+            }
 
             return res.status(200).json({
                 success: true,
