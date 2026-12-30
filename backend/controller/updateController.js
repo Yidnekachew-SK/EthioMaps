@@ -9,7 +9,7 @@ async function updateTiffFile(req, res) {
     let newFilePath;
     let databaseUpdated = false;
 
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -91,7 +91,7 @@ async function updateTiffFile(req, res) {
 }
 
 async function updateGeoJson(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
     

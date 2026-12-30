@@ -1,7 +1,8 @@
 import { Map, LayoutGrid, UsersRound, SquareText } from 'lucide-react';
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 
 function AdminSidebar({activeOption, setActiveOption}) {
+    const {setUser} = useOutletContext();
     const navigate = useNavigate();
     
     const HandleLogout = () => {

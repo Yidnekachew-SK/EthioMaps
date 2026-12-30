@@ -23,6 +23,7 @@ async function login(req, res, next, user) {
 
         res.json({ token, user: {
             id: user.id,
+            name: user.name,
             username: user.username,
             role: user.role
         }});

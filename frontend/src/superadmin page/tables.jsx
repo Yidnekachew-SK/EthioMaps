@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate , useOutletContext } from "react-router";
 import { Ban } from 'lucide-react';
 
-export function CreatedUsersTable() {
+export function CreatedUsersTable({ isOverview = false }) {
     const [usersData, setUsersData] = useState([]);
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(true);
@@ -16,7 +16,9 @@ export function CreatedUsersTable() {
 
         const fetchCreatedUsers = async () => {
             try {
-                const response = await fetch(`${api}/admin/user`, {
+                const url = isOverview ? `${api}/admin/overview/users` : `${api}/admin/user` ;
+
+                const response = await fetch(url, {
                     headers: {Authorization: `Bearer ${token}`}
                 });
 
@@ -71,7 +73,7 @@ export function CreatedUsersTable() {
                                 <td>{data.username}</td>
                                 <td>{data.role}</td>
                                 <td>{new Date(data.createdAt).toLocaleString()}</td>
-                                <td>{data.status}</td>
+                                <td>{data.role != "revoked" ? "Active" : "Revoked"}</td>
                                 <td className="actionCell"><button type="button" key={data.id}><Ban className="banIcon"/> Revoke access</button>
                                 </td>
                             </tr>
@@ -84,7 +86,7 @@ export function CreatedUsersTable() {
     )
 }
 
-export function ActivityLogTable() {
+export function ActivityLogTable({ isOverview = false }) {
     const [logData, setlogData] = useState([]);
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(true);
@@ -97,7 +99,9 @@ export function ActivityLogTable() {
 
         const fetchActivityLogs = async () => {
             try {
-                const response = await fetch(`${api}/admin/logs`, {
+                const url = isOverview ? `${api}/admin/overview/logs` : `${api}/admin/logs` ;
+
+                const response = await fetch(url, {
                     headers: {Authorization: `Bearer ${token}`}
                 });
 
@@ -139,7 +143,7 @@ export function ActivityLogTable() {
                         <tr>
                             <th>Activity</th>
                             <th>Performed by</th>
-                            <th>target user</th>
+                            <th>Target user</th>
                             <th>Table</th>
                             <th>Table row</th>
                             <th>Date</th>
@@ -149,10 +153,10 @@ export function ActivityLogTable() {
                         {logData?.map((data) => (
                             <tr key={data.id}>
                                 <td>{data.action}</td>
-                                <td>{data.actor?.name}</td>
-                                <td>{data.targetUser?.name}</td>
-                                <td>{data.entityType}</td>
-                                <td>{data.entityId}</td>
+                                <td>{data.actor != null ? data.actor.name : "-"}</td>
+                                <td>{data.targetUser != null ? data.targetUser?.name : "-"}</td>
+                                <td>{data.entityType != null ? data.entityType : "-"}</td>
+                                <td>{data.entityId != null ? data.entityId : "-"}</td>
                                 <td>{new Date(data.createdAt).toLocaleString()}</td>
                             </tr>
                         ))}

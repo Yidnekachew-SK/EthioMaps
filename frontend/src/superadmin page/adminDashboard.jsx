@@ -3,8 +3,9 @@ import AdminSidebar from "./adminSidebar";
 import { ActiveUsersCard, CreatedUsersCard, LoggedUsersCard } from "./displayCards";
 import { ActivityLogTable, CreatedUsersTable } from "./tables";
 import WelcomeHeader from "./welcomeHeader";
-import '../styles/superadminPageStyles.css';
 import CreateUserForm from "./createUserForm";
+import { MoveRight } from 'lucide-react';
+import '../styles/superadminPageStyles.css';
 
 function AdminDashboard() {
     const [currentDisplay, setCurrentDisplay] = useState("overview");
@@ -13,7 +14,7 @@ function AdminDashboard() {
         <div className="adminPage">
             <AdminSidebar activeOption={currentDisplay} setActiveOption={setCurrentDisplay} />
             <div className="mainSection">
-                <WelcomeHeader setDisplay={setCurrentDisplay} />
+                <WelcomeHeader display={currentDisplay} setDisplay={setCurrentDisplay} />
                 {currentDisplay === "overview" &&
                     <div className="displayCards">
                         <CreatedUsersCard />
@@ -31,9 +32,9 @@ function AdminDashboard() {
                                         <p>Review accounts created in this workspace and manage their access.</p>
                                     </div>
                                     <p className="viewAllButton" onClick={() => setCurrentDisplay("users")}>
-                                        View all users</p>
+                                        View all users <MoveRight /></p>
                                 </div>
-                                <CreatedUsersTable />
+                                <CreatedUsersTable isOverview={true} />
                             </div>
                             <div className="logOverview">
                                 <div>
@@ -42,9 +43,9 @@ function AdminDashboard() {
                                         <p>See recent activity and changes to user accounts.</p>
                                     </div>
                                     <p className="viewAllButton" onClick={() => setCurrentDisplay("logs")}>
-                                        View full log</p>
+                                        View full log <MoveRight /></p>
                                 </div>
-                                <ActivityLogTable />
+                                <ActivityLogTable isOverview={true} />
                             </div>
                         </div>
                     )}

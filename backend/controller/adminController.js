@@ -2,7 +2,7 @@ const { body, validationResult, matchedData } = require('express-validator');
 const bcrypt = require("bcryptjs");
 const adminService = require('../services/adminService');
 
-const ALLOWED_ROLES = ['superadmin', 'gis admin', 'user'];
+const ALLOWED_ROLES = ['SuperAdmin', 'GISAdmin', 'user'];
 const validateCreatedUser = [
     body('fullname').trim()
         .isAlpha('en-US', { ignore: ' ' }).withMessage('Name should only be letters'),
@@ -11,14 +11,17 @@ const validateCreatedUser = [
     body('password').trim()
         .matches(/^[a-zA-Z0-9_@,!#\-]+$/).withMessage('Invalid character used.')
         .isLength({min: 8}).withMessage('Password must be atleast 8 characters long'),
-    body('role')
-        .toLowerCase()
+    body('role').trim()
         .isIn(ALLOWED_ROLES).withMessage(`Role must be one of: ${ALLOWED_ROLES.join(', ')}`),
 ]
 
 const createUser = [
     validateCreatedUser,
     async (req, res) => {
+        if (req.user.role != 'SuperAdmin') {
+            return res.status(403).json({ error: "Forbidden" });
+        }
+
         const error = validationResult(req);
         if(!error.isEmpty()) {
             return res.status(400).json({errors: error.mapped()})
@@ -45,7 +48,7 @@ const createUser = [
 async function getCreatedUsers(req, res) {
     const adminId = req.user.id;
 
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'SuperAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -65,7 +68,7 @@ async function getCreatedUsers(req, res) {
 }
 
 async function getActivityLogs(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'SuperAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -75,7 +78,7 @@ async function getActivityLogs(req, res) {
 }
 
 async function revokeUserRole(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'SuperAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -84,7 +87,7 @@ async function revokeUserRole(req, res) {
 }
 
 async function getCount(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'SuperAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -100,8 +103,43 @@ async function getCount(req, res) {
             return res.json({ count });
         }
     } catch (error) {
-        console.error(err);
+        console.error(error);
         return res.json({message: error})
+    }
+}
+
+async function getRecentUserOverview (req, res) {
+    if (req.user.role != 'SuperAdmin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    try {
+        const users = await adminService.getCreatedUsers(req.user.id, 4);
+
+        const data = users.map((user) => ({
+            ...user.targetUser,
+            id: user.id,
+            createdAt: user.createdAt,
+        }));
+
+        return res.json(data);
+    } catch (err) {
+        console.error(err);
+        return res.json({ message: err });
+    }
+}
+
+async function getRecentLogOverview (req, res) {
+    if (req.user.role != 'SuperAdmin') {
+        return res.status(403).json({ error: "Forbidden" });
+    }
+
+    try {
+        const data = await adminService.getActivitLogs(4);
+        return res.json(data);
+    } catch (err) {
+        console.error(err);
+        return res.json({ message: err });
     }
 }
 
@@ -110,5 +148,7 @@ module.exports = {
     getCreatedUsers,
     getActivityLogs,
     revokeUserRole,
-    getCount
+    getCount,
+    getRecentUserOverview,
+    getRecentLogOverview
 }

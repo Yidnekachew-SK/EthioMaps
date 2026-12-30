@@ -4,10 +4,9 @@ const geoJSONService = require("../services/geoJsonService");
 const adminService = require('../services/adminService');
 const fs = require("fs/promises");
 const path = require("path");
-const { EntityType } = require('@prisma/client');
 
 async function getAllTiffFileInfo(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -16,7 +15,7 @@ async function getAllTiffFileInfo(req, res) {
 }
 
 async function getAllJsonFileInfo(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -27,7 +26,7 @@ async function getAllJsonFileInfo(req, res) {
 const uploadFolder = path.resolve(process.cwd(), "uploads/temp");
 
 async function deleteTiffFile(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
 
@@ -84,7 +83,7 @@ async function deleteTiffFile(req, res) {
 }
 
 async function deleteJsonFile(req, res) {
-    if (req.user.role != 'Admin') {
+    if (req.user.role != 'GISAdmin') {
         return res.status(403).json({ error: "Forbidden" });
     }
     

@@ -1,10 +1,11 @@
 const { prisma } = require('../lib/prisma');
 
-async function getCreatedUsers(id) {
+async function getCreatedUsers(id, limit) {
     return await prisma.activityLog.findMany({
+        take: limit,
         where: {
             action: 'USER_CREATED',
-            userId: id,
+            actorId: id,
             targetUserId: { not: null },
         },
         orderBy: { createdAt: 'desc' },
@@ -22,9 +23,10 @@ async function getCreatedUsers(id) {
     })
 }
 
-async function getActivitLogs() {
+async function getActivitLogs(limit) {
     return await prisma.activityLog.findMany({
         orderBy: { createdAt: 'desc' },
+        take: limit,
         include: {
             actor: {
                 select: { name: true },
@@ -82,7 +84,7 @@ async function updateUserRole(id, newRole, actorId) {
 
 async function countCreatedUsers() {
     return await prisma.activityLog.count({
-        where: { action: USER_CREATED }
+        where: { action: 'USER_CREATED' }
     })
 }
 
@@ -125,7 +127,7 @@ async function countActiveUsers() {
 
 async function logActivity(data) {
     await prisma.activityLog.create({
-        data: { data }
+        data: data 
     })
 }
 

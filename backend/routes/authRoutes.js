@@ -9,6 +9,7 @@ const authRouter = Router();
 authRouter.get('/user', passport_jwt.authenticate("jwt", { session: false }), (req, res) => {
     res.json({ user: {
         id: req.user.id,
+        name: req.user.name,
         username: req.user.username,
         role: req.user.role
     }});
