@@ -5,6 +5,7 @@ import Login from './auth/login';
 import SignUp from './auth/signup';
 import Dashboard from "./userPage/dashboard";
 import MapDisplayPage from "./map interface/mapDisplayPage";
+import AdminDashboard from "./superadmin page/adminDashboard";
 
 const api = import.meta.env.VITE_API_URL;
 
@@ -54,6 +55,7 @@ const router = createBrowserRouter([
       { path: "/login", element: <Login /> },
       { path: "/signup", element: <SignUp /> },
       { path: "/dashboard", element: <Dashboard /> },
+      { path: "/admin", element: <AdminDashboard /> }
     ]
   }
 ]);

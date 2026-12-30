@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate , useOutletContext } from "react-router";
-import Button from "../components/button";
+import { Ban } from 'lucide-react';
 
 export function CreatedUsersTable() {
     const [usersData, setUsersData] = useState([]);
@@ -45,7 +45,7 @@ export function CreatedUsersTable() {
         fetchCreatedUsers();
     }, [refresh, token, isLoggedIn]);
 
-    if (loading) { return <p>Loading GeoTIFF files information...</p>; }
+    if (loading) { return <p>Loading User logs...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
 
     return (
@@ -65,14 +65,14 @@ export function CreatedUsersTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {usersData.map((data) => (
+                        {usersData?.map((data) => (
                             <tr key={data.id}>
                                 <td>{data.name}</td>
                                 <td>{data.username}</td>
                                 <td>{data.role}</td>
                                 <td>{new Date(data.createdAt).toLocaleString()}</td>
                                 <td>{data.status}</td>
-                                <td><Button key={data.id} type={'button'} name={'Revoke access'} />
+                                <td className="actionCell"><button type="button" key={data.id}><Ban className="banIcon"/> Revoke access</button>
                                 </td>
                             </tr>
                         ))}
@@ -88,7 +88,6 @@ export function ActivityLogTable() {
     const [logData, setlogData] = useState([]);
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(true);
-    const [refresh, setRefresh] = useState(false);
 
     const {setUser, token, setToken, isLoggedIn, api} = useOutletContext();
     const navigate = useNavigate();
@@ -125,7 +124,7 @@ export function ActivityLogTable() {
         };
 
         fetchActivityLogs();
-    }, [refresh, token, isLoggedIn]);
+    }, [token, isLoggedIn]);
 
     if (loading) { return <p>Loading Activity logs...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
@@ -147,11 +146,11 @@ export function ActivityLogTable() {
                         </tr>
                     </thead>
                     <tbody>
-                        {usersData.map((data) => (
+                        {logData?.map((data) => (
                             <tr key={data.id}>
                                 <td>{data.action}</td>
-                                <td>{data.actor.name}</td>
-                                <td>{data.targetUser.name}</td>
+                                <td>{data.actor?.name}</td>
+                                <td>{data.targetUser?.name}</td>
                                 <td>{data.entityType}</td>
                                 <td>{data.entityId}</td>
                                 <td>{new Date(data.createdAt).toLocaleString()}</td>

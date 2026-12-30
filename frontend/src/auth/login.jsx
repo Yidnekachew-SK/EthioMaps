@@ -17,7 +17,7 @@ function Login() {
         setIsLogging(true);
 
         try {
-            const response = await fetch("http://localhost:3000/login", {
+            const response = await fetch(`${api}/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username, password }),
@@ -33,7 +33,13 @@ function Login() {
             localStorage.setItem("token", data.token);
             setToken(data.token);
 
-            navigate("/dashboard");
+            if (data.user.role === "SuperAdmin") {
+                navigate("/admin");
+            } else if (data.user.role === "GISAdmin") {
+                navigate("/dashboard");
+            } else {
+                navigate("/");
+            }
         } catch (err) {
             console.error(err);
         } finally {

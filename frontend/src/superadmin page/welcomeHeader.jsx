@@ -1,12 +1,15 @@
-function WelcomeHeader() {
+import { Plus } from 'lucide-react';
+
+function WelcomeHeader({setDisplay}) {
     return (
         <div className="welcomeHeader">
             <div>
                 <p>SuperAdmin Dashboard</p>
-                <p>Welcome back, </p>
+                <p className='bigText'>Welcome back, </p>
                 <p>Manage user access and review recent activity.</p>
             </div>
-            <button type="button">Create new user</button>
+            <button type="button" className='createUserButton'
+                onClick={() => setDisplay("createUser")}><Plus /> Create new user</button>
         </div>
     )
 }
