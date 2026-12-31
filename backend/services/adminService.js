@@ -14,6 +14,7 @@ async function getCreatedUsers(id, limit) {
             createdAt: true,
             targetUser: {
                 select: {
+                    id: true,
                     name: true,
                     username: true,
                     role: true,

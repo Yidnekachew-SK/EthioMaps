@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { useNavigate , useOutletContext } from "react-router";
 import { Ban } from 'lucide-react';
+import RevokeCard from "./revokeCard";
 
 export function CreatedUsersTable({ isOverview = false }) {
     const [usersData, setUsersData] = useState([]);
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(false);
+    const [selectedUser, setSelectedUser] = useState(null)
 
     const {setUser, token, setToken, isLoggedIn, api} = useOutletContext();
     const navigate = useNavigate();
@@ -47,41 +49,58 @@ export function CreatedUsersTable({ isOverview = false }) {
         fetchCreatedUsers();
     }, [refresh, token, isLoggedIn]);
 
+    const handleRevokeSuccess = () => {
+        setSelectedUser(null);
+        setRefresh((prev) => !prev);
+    }
+
     if (loading) { return <p>Loading User logs...</p>; }
     if (error) { return <p style={{ color: "red" }}>{error}</p>; }
 
     return (
         <>
-            {usersData.length === 0 ? (
-                <p>No created users.</p>
-            ) : (
-                <table>
-                    <thead>
-                        <tr>
-                            <th>User</th>
-                            <th>Username</th>
-                            <th>Role</th>
-                            <th>Created on</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {usersData?.map((data) => (
-                            <tr key={data.id}>
-                                <td>{data.name}</td>
-                                <td>{data.username}</td>
-                                <td>{data.role}</td>
-                                <td>{new Date(data.createdAt).toLocaleString()}</td>
-                                <td>{data.role != "revoked" ? "Active" : "Revoked"}</td>
-                                <td className="actionCell"><button type="button" key={data.id}><Ban className="banIcon"/> Revoke access</button>
-                                </td>
+            {selectedUser ? 
+                ( selectedUser && (
+                    <RevokeCard user={selectedUser} onSuccess={handleRevokeSuccess}
+                        onClose={() => setSelectedUser(null)}
+                    />
+                )) : usersData.length === 0 ? (
+                    <p>No created users.</p>
+                ) : (
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Created on</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
-                        ))}
-                    </tbody>
+                        </thead>
+                        <tbody>
+                            {usersData?.map((data) => (
+                                <tr key={data.id}>
+                                    <td>{data.id}</td>
+                                    <td>{data.username}</td>
+                                    <td>{data.role}</td>
+                                    <td>{new Date(data.createdAt).toLocaleString()}</td>
+                                    <td>{data.role != "revoked" ? "Active" : "Revoked"}</td>
+                                    <td className="actionCell">
+                                        {data.role != "revoked" ?
+                                            <button type="button" key={data.id} onClick={() => setSelectedUser({name: data.name, id: data.id})} >
+                                                <Ban className="banIcon" /> Revoke access
+                                            </button>
+                                            : "-"
+                                        }
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
 
-                </table>
-            )}
+                    </table>
+                )
+            }
         </>
     )
 }

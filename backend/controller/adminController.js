@@ -58,9 +58,9 @@ async function getCreatedUsers(req, res) {
         return res.json([]);
     }
 
-    const data = createdUsers.map((user) => ({
-        ...user.targetUser,
-        id: user.id,
+    const data = createdUsers.map((log) => ({
+        ...log.targetUser,
+        logId: log.id,
         createdAt: user.createdAt,
     }));
 
@@ -82,7 +82,7 @@ async function revokeUserRole(req, res) {
         return res.status(403).json({ error: "Forbidden" });
     }
 
-    await adminService.updateUserRole(req.params.id, 'revoked', req.user.id);
+    await adminService.updateUserRole(Number(req.params.id), 'revoked', req.user.id);
     return res.json({ message: "User role revoked successfully." });
 }
 
@@ -118,7 +118,7 @@ async function getRecentUserOverview (req, res) {
 
         const data = users.map((user) => ({
             ...user.targetUser,
-            id: user.id,
+            logId: user.id,
             createdAt: user.createdAt,
         }));
 

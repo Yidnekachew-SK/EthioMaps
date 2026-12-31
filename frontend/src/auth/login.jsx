@@ -8,6 +8,7 @@ function Login() {
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState(["", ""]);
     const [isLogging, setIsLogging] = useState(false);
+    const [message, setMessage] = useState(false);
     const navigate = useNavigate();
 
     const {setToken, api} = useOutletContext();
@@ -38,7 +39,8 @@ function Login() {
             } else if (data.user.role === "GISAdmin") {
                 navigate("/dashboard");
             } else {
-                navigate("/");
+                setMessage(true);
+                return
             }
         } catch (err) {
             console.error(err);
@@ -68,6 +70,9 @@ function Login() {
                     <button type="submit" disabled={isLogging}>
                         {isLogging ? 'Logging in...' : 'Login'}
                     </button>
+                    {message && 
+                        <p style={{color: 'red', textAlign: 'center'}}>Your access is revoked!</p>
+                    }
                 </form>
             </div>
         </>

@@ -34,9 +34,10 @@
     border-radius: 10px;
 }
 
-.logOverview div, .userOverview div {
+.logOverview > div:first-of-type, .userOverview > div:first-of-type {
+    padding: 5px 10px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
 }
 
@@ -45,6 +46,9 @@
     border-radius: 5px;
     padding: 3px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 2px;
 }
 
 .overviewDescription {
@@ -221,10 +225,40 @@
     border-radius: 5px;
     color: red;
     background-color: inherit;
+    cursor: pointer;
 }
 
 .banIcon {
     width: 15px;
+}
+
+.revokeCardContainer {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.revokeCard {
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid gray;
+    box-shadow: 2px 2px 2px #b4adad;
+}
+
+.button-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.button-container button {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid gray;
+    border-radius: 6px;
 }
 
 /* form styles */
