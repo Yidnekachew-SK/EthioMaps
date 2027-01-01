@@ -61,7 +61,7 @@ async function getCreatedUsers(req, res) {
     const data = createdUsers.map((log) => ({
         ...log.targetUser,
         logId: log.id,
-        createdAt: user.createdAt,
+        createdAt: log.createdAt,
     }));
 
     return res.json(data);

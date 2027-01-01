@@ -20,7 +20,7 @@ function WelcomeHeader({display, setDisplay}) {
                     {display === "overview" && "Manage user access and review recent activity."}
                     {display === "users" && "View accounts, check their status and manage workspace access."}
                     {display === "logs" && "Review sign-ins, activity and changes to user accounts."}
-                    {display === "createUser" && "Create User"}
+                    {display === "createUser" && "Set up an account and choose what the user can access."}
                 </p>
             </div>
             { (display === "users" || display === "overview") && 

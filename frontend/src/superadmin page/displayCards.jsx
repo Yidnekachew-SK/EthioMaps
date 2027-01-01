@@ -38,7 +38,7 @@ export function CreatedUsersCard() {
 
     return (
         <div className='card'>
-            <div className="icon"><UsersRound /></div>
+            <div className="icon cardIcon1"><UsersRound /></div>
             <div className='cardInfo'>
                 <p>Users created</p>
                 <p className='count'>{count}</p>
@@ -84,7 +84,7 @@ export function ActiveUsersCard() {
 
     return (
         <div className='card'>
-            <div className="icon"><CircleCheck /></div>
+            <div className="icon cardIcon2"><CircleCheck /></div>
             <div className='cardInfo'>
                 <p>Active access</p>
                 <p className='count'>{count}</p>
@@ -130,7 +130,7 @@ export function LoggedUsersCard() {
 
     return (
         <div className='card'>
-            <div className="icon"><LogIn /></div>
+            <div className="icon cardIcon3"><LogIn /></div>
             <div className='cardInfo'>
                 <p>Logged in users</p>
                 <p className='count'>{count}</p>

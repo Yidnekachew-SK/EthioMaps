@@ -81,11 +81,13 @@ export function CreatedUsersTable({ isOverview = false }) {
                         <tbody>
                             {usersData?.map((data) => (
                                 <tr key={data.id}>
-                                    <td>{data.id}</td>
+                                    <td>{data.name}</td>
                                     <td>{data.username}</td>
                                     <td>{data.role}</td>
                                     <td>{new Date(data.createdAt).toLocaleString()}</td>
-                                    <td>{data.role != "revoked" ? "Active" : "Revoked"}</td>
+                                    <td className={data.role != "revoked" ? "activeGreen" : "revokeRed"}>
+                                        {data.role != "revoked" ? "Active" : "Revoked"}
+                                    </td>
                                     <td className="actionCell">
                                         {data.role != "revoked" ?
                                             <button type="button" key={data.id} onClick={() => setSelectedUser({name: data.name, id: data.id})} >
